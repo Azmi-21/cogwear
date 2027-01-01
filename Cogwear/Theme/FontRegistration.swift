@@ -38,19 +38,20 @@ enum CogFont {
         if UIFont(name: "BigShouldersDisplay", size: 12) != nil {
             return "BigShouldersDisplay"
         }
-        if UIFont(name: "BigShouldersDisplayRoman-Regular", size: 12) != nil {
-            return "BigShouldersDisplayRoman-Regular"
-        }
         return "BigShouldersDisplay"
     }
 }
 
 extension View {
-    func cogLabelStyle() -> some View {
+    func cogLabelStyle(_ size: CGFloat = 10) -> some View {
         self
-            .font(CogFont.label(11))
-            .tracking(2.2)
+            .font(CogFont.label(size))
+            .tracking(1.8)
             .textCase(.uppercase)
-            .foregroundStyle(CogColor.secondary)
+            .foregroundStyle(CogColor.ink)
+    }
+
+    func cogHairlineBorder(_ width: CGFloat = 1.5) -> some View {
+        overlay(Rectangle().stroke(CogColor.ink, lineWidth: width))
     }
 }

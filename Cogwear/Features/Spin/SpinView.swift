@@ -2,6 +2,9 @@ import SwiftUI
 import SwiftData
 
 struct SpinView: View {
+    var onAdd: () -> Void = {}
+    var showsChrome = true
+
     @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(SpinSession.self) private var session
@@ -29,75 +32,75 @@ struct SpinView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                Text("Spin")
-                    .cogLabelStyle()
-                    .padding(.top, 8)
-
-                wheels
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 420)
-                    .clipped()
-
-                Spacer(minLength: 0)
-                bottomPlate
+        VStack(spacing: 0) {
+            if showsChrome {
+                SpinHeaderBar(
+                    topCount: tops.count,
+                    bottomCount: bottoms.count,
+                    dirtyCount: pieces.filter(\.isDirty).count,
+                    soundsEnabled: Binding(
+                        get: { feedback.soundsEnabled },
+                        set: { feedback.soundsEnabled = $0 }
+                    ),
+                    onAdd: { showAdd = true },
+                    onLaundry: markLaundryDone
+                )
             }
-            .background(CogColor.paper.ignoresSafeArea())
-            .overlay(alignment: .top) {
+
+            ZStack(alignment: .topLeading) {
+                wheels
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                cleanFitsBadge
+                    .padding(.leading, 14)
+                    .padding(.top, 10)
+
                 if let skipBanner {
                     Text(skipBanner)
-                        .font(CogFont.mono(13))
+                        .font(CogFont.mono(12))
                         .foregroundStyle(CogColor.signal)
-                        .padding(10)
-                        .frame(maxWidth: .infinity)
+                        .padding(8)
                         .background(CogColor.panel)
-                        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
-                        .padding()
+                        .cogHairlineBorder(1)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 14)
+                        .padding(.top, 72)
                 }
             }
-            .overlay(alignment: .bottom) {
-                if session.undoWear != nil {
-                    UndoWearBanner { undoWear() }
-                        .padding()
-                        .padding(.bottom, 8)
-                }
-            }
-            .onAppear {
-                ensureSelection()
-                FeedbackBus.shared.soundsEnabled = feedback.soundsEnabled
-            }
-            .onChange(of: feedback.soundsEnabled) { _, enabled in
-                FeedbackBus.shared.soundsEnabled = enabled
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .cogwearDidShake)) { _ in
-                guard feedback.shakeToSpin, canSpinAny, !isBusy else { return }
-                spin()
-            }
-            .sheet(isPresented: $showAdd) { AddPieceFlowView() }
-            .fullScreenCover(isPresented: $show3D) {
-                Outfit3DView(top: selectedTop, bottom: selectedBottom)
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Toggle("Sounds", isOn: Binding(
-                            get: { feedback.soundsEnabled },
-                            set: { feedback.soundsEnabled = $0 }
-                        ))
-                        Toggle("Shake to spin", isOn: Binding(
-                            get: { feedback.shakeToSpin },
-                            set: { feedback.shakeToSpin = $0 }
-                        ))
-                    } label: {
-                        Image(systemName: "ellipsis")
-                            .foregroundStyle(CogColor.ink)
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .accessibilityLabel("Spin settings")
-                }
-            }
+
+            outfitPlate
         }
+        .background(CogColor.paper)
+        .onAppear {
+            ensureSelection()
+            FeedbackBus.shared.soundsEnabled = feedback.soundsEnabled
+        }
+        .onChange(of: feedback.soundsEnabled) { _, enabled in
+            FeedbackBus.shared.soundsEnabled = enabled
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .cogwearDidShake)) { _ in
+            guard feedback.shakeToSpin, canSpinAny, !isBusy else { return }
+            spin()
+        }
+        .sheet(isPresented: $showAdd) { AddPieceFlowView() }
+        .fullScreenCover(isPresented: $show3D) {
+            Outfit3DView(top: selectedTop, bottom: selectedBottom)
+        }
+    }
+
+    private var cleanFitsBadge: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("\(cleanComboCount)")
+                .font(CogFont.display(64))
+                .foregroundStyle(CogColor.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+            Text("Clean fits")
+                .cogLabelStyle(11)
+                .foregroundStyle(CogColor.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(cleanComboCount) clean fits")
     }
 
     private var wheels: some View {
@@ -115,15 +118,12 @@ struct SpinView: View {
                 reduceMotion: reduceMotion,
                 onToothTick: { FeedbackBus.shared.toothTick() },
                 onLand: {
-                    if let topSpinTarget {
-                        session.selectedTopID = topSpinTarget
-                    }
+                    if let topSpinTarget { session.selectedTopID = topSpinTarget }
                     spinningTop = false
                     FeedbackBus.shared.landTap()
                 },
                 onTapEmpty: { showAdd = true }
             )
-            .offset(y: -70)
 
             GearWheelView(
                 pieces: bottoms.map(wheelPiece),
@@ -138,93 +138,121 @@ struct SpinView: View {
                 reduceMotion: reduceMotion,
                 onToothTick: { FeedbackBus.shared.toothTick() },
                 onLand: {
-                    if let bottomSpinTarget {
-                        session.selectedBottomID = bottomSpinTarget
-                    }
+                    if let bottomSpinTarget { session.selectedBottomID = bottomSpinTarget }
                     spinningBottom = false
                     FeedbackBus.shared.landTap()
                     announceResult()
                 },
                 onTapEmpty: { showAdd = true }
             )
-            .offset(y: 110)
         }
+        .clipped()
     }
 
-    private var bottomPlate: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Hairline()
-            HStack(alignment: .firstTextBaseline) {
-                Text(codeLine)
-                    .font(CogFont.display(36))
-                    .foregroundStyle(CogColor.ink)
-                    .accessibilityLabel("Outfit \(codeLine)")
-                Spacer()
-                Text("\(cleanComboCount)")
-                    .font(CogFont.display(28))
-                    .foregroundStyle(CogColor.secondary)
-                    .accessibilityLabel("\(cleanComboCount) clean combinations")
+    private var outfitPlate: some View {
+        HStack(alignment: .top, spacing: 0) {
+            Button(action: spin) {
+                VStack(spacing: 6) {
+                    Text("Spin")
+                        .font(CogFont.display(42))
+                        .foregroundStyle(.white)
+                    Text("Shake")
+                        .font(CogFont.label(9))
+                        .tracking(2)
+                        .textCase(.uppercase)
+                        .foregroundStyle(.white.opacity(0.85))
+                }
             }
+            .buttonStyle(SignalBlockButtonStyle())
+            .frame(width: 112, height: 112)
+            .disabled(!canSpinAny)
+            .accessibilityIdentifier("spinButton")
+            .accessibilityHint("Spins unheld wheels to a random clean piece")
 
-            Text(colourLine)
-                .font(CogFont.mono(13))
-                .foregroundStyle(CogColor.secondary)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text(codeLine)
+                        .font(CogFont.display(28))
+                        .foregroundStyle(CogColor.ink)
+                        .accessibilityLabel("Outfit \(codeLine)")
+                    Text(colourLine.uppercased())
+                        .font(CogFont.label(9))
+                        .tracking(1.4)
+                        .foregroundStyle(CogColor.secondary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 3)
+                        .overlay(Rectangle().stroke(CogColor.ink.opacity(0.35), lineWidth: 1))
+                    Spacer(minLength: 0)
+                    Button("3D") { show3D = true }
+                        .buttonStyle(OutlinedInkButtonStyle())
+                        .disabled(selectedTop == nil || selectedBottom == nil)
+                }
 
-            Text(nameLine)
-                .font(CogFont.mono(15))
-                .foregroundStyle(CogColor.ink)
+                pieceLine(selectedTop)
+                pieceLine(selectedBottom)
 
-            HStack(spacing: 12) {
-                holdDirtyControls(for: .top, piece: selectedTop)
-                holdDirtyControls(for: .bottom, piece: selectedBottom)
+                HStack(spacing: 8) {
+                    holdDirtyChip(kind: .top, piece: selectedTop)
+                    holdDirtyChip(kind: .bottom, piece: selectedBottom)
+                    Spacer(minLength: 0)
+                    Button("Wear today") { logWear() }
+                        .buttonStyle(OutlinedInkButtonStyle())
+                        .disabled(selectedTop == nil || selectedBottom == nil)
+                }
             }
-
-            HStack(spacing: 10) {
-                Button("Spin") { spin() }
-                    .buttonStyle(SignalButtonStyle())
-                    .disabled(!canSpinAny)
-                    .accessibilityIdentifier("spinButton")
-                    .accessibilityHint("Spins unheld wheels to a random clean piece")
-
-                Button("Wear today") { logWear() }
-                    .buttonStyle(PanelButtonStyle())
-                    .disabled(selectedTop == nil || selectedBottom == nil)
-
-                Button("3D") { show3D = true }
-                    .buttonStyle(PanelButtonStyle())
-                    .disabled(selectedTop == nil || selectedBottom == nil)
-            }
+            .padding(12)
+            .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
         }
-        .padding(16)
-        .padding(.bottom, 64)
         .background(CogColor.panel)
+        .overlay(Rectangle().stroke(CogColor.ink, lineWidth: 1.5))
+        .padding(.horizontal, 10)
+        .padding(.bottom, 8)
     }
 
-    private func holdDirtyControls(for kind: PieceKind, piece: Piece?) -> some View {
+    private func pieceLine(_ piece: Piece?) -> some View {
+        Group {
+            if let piece {
+                Text(detailLine(piece))
+                    .font(CogFont.mono(12))
+                    .foregroundStyle(CogColor.ink)
+                    .lineLimit(2)
+            } else {
+                Text("Add a piece")
+                    .font(CogFont.mono(12))
+                    .foregroundStyle(CogColor.secondary)
+            }
+        }
+    }
+
+    private func detailLine(_ piece: Piece) -> String {
+        var parts = ["\(piece.code) \(piece.name)"]
+        if let brand = piece.brand, !brand.isEmpty {
+            parts.append(brand)
+        }
+        return parts.joined(separator: " — ")
+    }
+
+    private func holdDirtyChip(kind: PieceKind, piece: Piece?) -> some View {
         let held = kind == .top ? session.holdTop : session.holdBottom
         let dirty = piece?.isDirty ?? false
-        return VStack(alignment: .leading, spacing: 6) {
-            Text(kind.sectionTitle)
-                .cogLabelStyle()
-            HStack(spacing: 8) {
-                Button(held ? "Held" : "Hold") {
-                    bindingHold(kind).wrappedValue.toggle()
-                }
-                .buttonStyle(ChipButtonStyle(active: held, signal: false))
-                .disabled(piece == nil || !SpinEngine.canHold(pieces: snapshots, kind: kind) || isBusy)
-                .accessibilityLabel(held ? "\(kind.sectionTitle) held" : "Hold \(kind.sectionTitle)")
-
-                Button(dirty ? "Dirty" : "Dirty") {
-                    piece?.isDirty.toggle()
-                    try? modelContext.save()
-                }
-                .buttonStyle(ChipButtonStyle(active: dirty, signal: true))
-                .disabled(piece == nil || isBusy)
-                .accessibilityLabel(dirty ? "\(kind.sectionTitle) dirty" : "Mark \(kind.sectionTitle) dirty")
-                .accessibilityAddTraits(dirty ? .isSelected : [])
+        let prefix = kind == .top ? "T" : "B"
+        return HStack(spacing: 4) {
+            Button(held ? "\(prefix)·Held" : "\(prefix)·Hold") {
+                bindingHold(kind).wrappedValue.toggle()
             }
+            .buttonStyle(OutlinedInkButtonStyle(active: held))
+            .disabled(piece == nil || !SpinEngine.canHold(pieces: snapshots, kind: kind) || isBusy)
+            .fixedSize()
+
+            Button(dirty ? "\(prefix)·Dirty" : "\(prefix)·Dirt") {
+                piece?.isDirty.toggle()
+                try? modelContext.save()
+            }
+            .buttonStyle(OutlinedInkButtonStyle(active: dirty))
+            .disabled(piece == nil || isBusy)
+            .fixedSize()
+            .accessibilityLabel(dirty ? "\(kind.sectionTitle) dirty" : "Mark \(kind.sectionTitle) dirty")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var isBusy: Bool { spinningTop || spinningBottom }
@@ -264,14 +292,8 @@ struct SpinView: View {
         "\((selectedTop?.code) ?? "—") × \((selectedBottom?.code) ?? "—")"
     }
 
-    private var nameLine: String {
-        "\((selectedTop?.name) ?? "No top") / \((selectedBottom?.name) ?? "No bottom")"
-    }
-
     private var colourLine: String {
-        guard let top = selectedTop, let bottom = selectedBottom else {
-            return "Add pieces to spin"
-        }
+        guard let top = selectedTop, let bottom = selectedBottom else { return "—" }
         return ColourDescription.describe(topLightness: top.lightness, bottomLightness: bottom.lightness)
     }
 
@@ -319,7 +341,6 @@ struct SpinView: View {
         } else if topPick.reason == .insufficientPieces && !session.holdTop {
             messages.append("Need two tops to spin")
         }
-
         if bottomPick.reason == .allOtherDirty {
             messages.append("Every other bottom is dirty")
         } else if bottomPick.reason == .insufficientPieces && !session.holdBottom {
@@ -365,11 +386,11 @@ struct SpinView: View {
         }
     }
 
-    private func undoWear() {
-        guard let token = session.undoWear else { return }
-        let map = Dictionary(uniqueKeysWithValues: pieces.map { ($0.id, $0) })
-        try? WearLogService.undo(token, piecesByID: map, context: modelContext)
-        session.clearUndo()
+    private func markLaundryDone() {
+        let dirty = pieces.filter(\.isDirty)
+        guard !dirty.isEmpty else { return }
+        for piece in dirty { piece.isDirty = false }
+        try? modelContext.save()
     }
 
     private func announceResult() {
@@ -378,75 +399,67 @@ struct SpinView: View {
     }
 }
 
-private struct UndoWearBanner: View {
-    var onUndo: () -> Void
+struct SpinHeaderBar: View {
+    let topCount: Int
+    let bottomCount: Int
+    let dirtyCount: Int
+    @Binding var soundsEnabled: Bool
+    var onAdd: () -> Void
+    var onLaundry: () -> Void
+
+    private var fits: Int { topCount * bottomCount }
 
     var body: some View {
-        HStack {
-            Text("Logged for today")
-                .font(CogFont.mono(13))
-                .foregroundStyle(CogColor.ink)
-            Spacer()
-            Button("Undo", action: onUndo)
-                .font(CogFont.label(11))
-                .tracking(2)
-                .textCase(.uppercase)
-                .foregroundStyle(CogColor.signal)
-                .frame(minWidth: 44, minHeight: 44)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top, spacing: 10) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Cogwear")
+                        .font(CogFont.display(28))
+                        .foregroundStyle(CogColor.ink)
+                    Text("Closet movement")
+                        .font(CogFont.label(9))
+                        .tracking(1.6)
+                        .textCase(.uppercase)
+                        .foregroundStyle(CogColor.secondary)
+                }
+
+                Spacer(minLength: 4)
+
+                VStack(alignment: .trailing, spacing: 4) {
+                    Text("\(topCount) tops × \(bottomCount) bottoms = \(fits) fits")
+                        .font(CogFont.label(8))
+                        .tracking(0.8)
+                        .textCase(.uppercase)
+                        .foregroundStyle(CogColor.ink)
+                        .multilineTextAlignment(.trailing)
+                    HStack(spacing: 6) {
+                        Circle().fill(CogColor.signal).frame(width: 7, height: 7)
+                        Text("Spin for one")
+                            .font(CogFont.label(8))
+                            .tracking(1.2)
+                            .textCase(.uppercase)
+                            .foregroundStyle(CogColor.signal)
+                    }
+                }
+            }
+
+            HStack(spacing: 6) {
+                Button("+ Add clothes", action: onAdd)
+                    .buttonStyle(FilledInkButtonStyle())
+                Button(dirtyCount == 0 ? "Laundry done" : "Laundry done (\(dirtyCount))", action: onLaundry)
+                    .buttonStyle(OutlinedInkButtonStyle())
+                    .disabled(dirtyCount == 0)
+                Button(soundsEnabled ? "Sound on" : "Sound off") {
+                    soundsEnabled.toggle()
+                }
+                .buttonStyle(OutlinedInkButtonStyle(active: soundsEnabled))
+            }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(CogColor.panel)
-        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
-    }
-}
-
-struct SignalButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(CogFont.label(12))
-            .tracking(2.4)
-            .textCase(.uppercase)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(CogColor.signal.opacity(!isEnabled ? 0.35 : configuration.isPressed ? 0.85 : 1))
-    }
-}
-
-struct PanelButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(CogFont.label(12))
-            .tracking(2.4)
-            .textCase(.uppercase)
-            .foregroundStyle(CogColor.ink.opacity(isEnabled ? 1 : 0.35))
-            .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(CogColor.paper.opacity(configuration.isPressed ? 0.7 : 1))
-            .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
-    }
-}
-
-struct ChipButtonStyle: ButtonStyle {
-    var active: Bool
-    var signal: Bool
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        let ink = signal ? CogColor.signal : CogColor.ink
-        return configuration.label
-            .font(CogFont.label(10))
-            .tracking(1.8)
-            .textCase(.uppercase)
-            .foregroundStyle(active ? ink : CogColor.secondary.opacity(isEnabled ? 1 : 0.4))
-            .padding(.horizontal, 10)
-            .frame(height: 36)
-            .overlay(Rectangle().stroke(active ? ink : CogColor.hairline, lineWidth: active ? 2 : 1))
-            .opacity(configuration.isPressed ? 0.7 : 1)
+        .padding(.horizontal, 12)
+        .padding(.top, 8)
+        .padding(.bottom, 8)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(CogColor.ink).frame(height: 1.5)
+        }
     }
 }

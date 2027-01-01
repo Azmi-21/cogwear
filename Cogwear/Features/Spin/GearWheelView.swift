@@ -28,16 +28,26 @@ struct GearWheelView: View {
     @State private var spinTask: Task<Void, Never>?
     @State private var lastTickIndex: Int = 0
 
-    private let stepBase: Double = 0.42
+    private let stepBase: Double = 0.48
 
     var body: some View {
         GeometryReader { geo in
-            let radius = max(geo.size.width * 0.92, 220)
+            let radius = max(geo.size.width * 0.95, geo.size.height * 0.72)
             let center = wheelCenter(in: geo.size, radius: radius)
 
             ZStack {
-                GearOutline(center: center, radius: radius, toothCount: max(pieces.count * 6, 36))
-                    .stroke(CogColor.ink.opacity(0.10), lineWidth: 1)
+                // Nested schematic rings
+                ForEach(0..<3, id: \.self) { ring in
+                    let r = radius - CGFloat(ring) * 28
+                    GearOutline(center: center, radius: r, toothCount: max(28 - ring * 4, 16))
+                        .stroke(CogColor.gear, lineWidth: ring == 0 ? 1.2 : 0.8)
+                }
+                .allowsHitTesting(false)
+
+                Circle()
+                    .stroke(CogColor.gear, lineWidth: 0.8)
+                    .frame(width: radius * 0.22, height: radius * 0.22)
+                    .position(center)
                     .allowsHitTesting(false)
 
                 if pieces.isEmpty {
@@ -46,7 +56,7 @@ struct GearWheelView: View {
                 } else {
                     ForEach(Array(pieces.enumerated()), id: \.element.id) { index, piece in
                         let delta = normalizedDelta(angleFor(index: index) + angle + dragAngle)
-                        if abs(delta) < 1.35 {
+                        if abs(delta) < 1.45 {
                             garment(piece: piece, delta: delta, radius: radius, center: center)
                                 .onTapGesture {
                                     guard !isSpinning else { return }
@@ -58,9 +68,9 @@ struct GearWheelView: View {
 
                 PointerMark()
                     .fill(CogColor.signal)
-                    .frame(width: 12, height: 16)
+                    .frame(width: 11, height: 14)
                     .rotationEffect(.degrees(kind == .top ? 180 : 0))
-                    .position(x: geo.size.width / 2, y: kind == .top ? geo.size.height - 8 : 8)
+                    .position(x: geo.size.width / 2, y: kind == .top ? stageY(in: geo.size) + 78 : stageY(in: geo.size) - 78)
                     .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
@@ -117,36 +127,48 @@ struct GearWheelView: View {
             }
             .foregroundStyle(CogColor.secondary)
             .frame(width: 120, height: 120)
-            .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
+            .cogHairlineBorder(1)
         }
         .frame(minWidth: 44, minHeight: 44)
         .accessibilityLabel(kind == .top ? "Add a top" : "Add a bottom")
     }
 
     private func stageY(in size: CGSize) -> CGFloat {
-        kind == .top ? size.height * 0.62 : size.height * 0.38
+        kind == .top ? size.height * 0.58 : size.height * 0.42
     }
 
     private func garment(piece: WheelPiece, delta: Double, radius: CGFloat, center: CGPoint) -> some View {
-        let t = min(1, abs(delta) / 1.1)
-        let scale = max(0.48, 1.0 - 0.38 * t)
-        let opacity = max(0.22, 1.0 - 0.65 * t)
-        let tilt = delta * 0.35
+        let t = min(1, abs(delta) / 1.15)
+        let scale = max(0.42, 1.0 - 0.4 * t)
+        let opacity = max(0.2, 1.0 - 0.7 * t)
+        let tilt = delta * 0.4
         let itemAngle = rimAngle(delta: delta)
         let x = center.x + CGFloat(cos(itemAngle)) * radius
         let y = center.y + CGFloat(sin(itemAngle)) * radius
+        let tagRadius = radius + 18
+        let tagX = center.x + CGFloat(cos(itemAngle)) * tagRadius
+        let tagY = center.y + CGFloat(sin(itemAngle)) * tagRadius
 
-        return GarmentImageView(fileName: piece.fileName, showsShadow: t < 0.2)
-            .frame(width: kind == .top ? 168 : 156, height: kind == .top ? 210 : 220)
-            .scaleEffect(scale)
-            .opacity(piece.isDirty ? opacity * 0.4 : opacity)
-            .rotationEffect(.radians(tilt))
-            .position(x: x, y: y)
-            .accessibilityHidden(true)
+        return ZStack {
+            GarmentImageView(fileName: piece.fileName, showsShadow: t < 0.22)
+                .frame(width: kind == .top ? 150 : 140, height: kind == .top ? 190 : 200)
+                .scaleEffect(scale)
+                .opacity(piece.isDirty ? opacity * 0.4 : opacity)
+                .rotationEffect(.radians(tilt))
+                .position(x: x, y: y)
+
+            Text(piece.code)
+                .font(CogFont.label(8))
+                .tracking(0.6)
+                .foregroundStyle(CogColor.ink.opacity(max(0.35, 1 - t)))
+                .rotationEffect(.radians(itemAngle + (kind == .top ? .pi / 2 : -.pi / 2)))
+                .position(x: tagX, y: tagY)
+                .allowsHitTesting(false)
+        }
+        .accessibilityHidden(true)
     }
 
     private func rimAngle(delta: Double) -> Double {
-        // Top wheel sits above and presents its bottom rim. Bottom wheel presents its top rim.
         kind == .top ? (.pi / 2 + delta) : (-.pi / 2 + delta)
     }
 
@@ -170,8 +192,7 @@ struct GearWheelView: View {
 
     private func syncAngleToSelection(animated: Bool) {
         guard let index = selectedIndex else { return }
-        let target = -angleFor(index: index)
-        applyAngle(target, animated: animated)
+        applyAngle(-angleFor(index: index), animated: animated)
     }
 
     private func select(index: Int, animated: Bool) {
@@ -244,8 +265,7 @@ struct GearWheelView: View {
             .onChanged { value in
                 guard !isSpinning, !pieces.isEmpty else { return }
                 inertiaTask?.cancel()
-                let delta = Double(value.translation.width / max(radius, 1)) * 1.1
-                dragAngle = delta
+                dragAngle = Double(value.translation.width / max(radius, 1)) * 1.1
                 velocity = Double(value.velocity.width / max(radius, 1))
             }
             .onEnded { _ in
@@ -289,11 +309,11 @@ private struct GearOutline: Shape {
         var path = Path()
         let teeth = max(toothCount, 12)
         let outer = radius
-        let inner = radius - 9
+        let inner = radius - 8
         for i in 0..<teeth {
             let a0 = (Double(i) / Double(teeth)) * 2 * Double.pi
-            let a1 = (Double(i) + 0.42) / Double(teeth) * 2 * Double.pi
-            let a2 = (Double(i) + 0.58) / Double(teeth) * 2 * Double.pi
+            let a1 = (Double(i) + 0.40) / Double(teeth) * 2 * Double.pi
+            let a2 = (Double(i) + 0.60) / Double(teeth) * 2 * Double.pi
             let a3 = (Double(i) + 1.0) / Double(teeth) * 2 * Double.pi
             let points: [(CGFloat, Double)] = [
                 (outer, a0), (outer, a1), (inner, a1), (inner, a2), (outer, a2), (outer, a3)

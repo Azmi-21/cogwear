@@ -25,9 +25,21 @@ struct LogView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            HStack {
+                Text("Log")
+                    .font(CogFont.display(32))
+                    .foregroundStyle(CogColor.ink)
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(CogColor.ink).frame(height: 1.5)
+            }
+
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 24) {
                     sectionTitle("Today")
                     if let today {
                         dayCard(today, emphasize: true)
@@ -56,15 +68,14 @@ struct LogView: View {
                 }
                 .padding(16)
             }
-            .background(CogColor.paper.ignoresSafeArea())
-            .navigationTitle("Log")
-            .navigationBarTitleDisplayMode(.inline)
         }
+        .background(CogColor.paper)
     }
 
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
-            .cogLabelStyle()
+            .cogLabelStyle(11)
+            .foregroundStyle(CogColor.secondary)
     }
 
     private func dayCard(_ entry: WearEntry, emphasize: Bool) -> some View {
@@ -89,7 +100,7 @@ struct LogView: View {
             }
             .padding(12)
             .background(CogColor.panel)
-            .overlay(Rectangle().stroke(emphasize ? CogColor.signal : CogColor.hairline, lineWidth: emphasize ? 2 : 1))
+            .overlay(Rectangle().stroke(emphasize ? CogColor.signal : CogColor.ink, lineWidth: emphasize ? 2 : 1.5))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(logLabel(entry))
@@ -113,7 +124,7 @@ struct LogView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
             .background(CogColor.panel)
-            .overlay(Rectangle().stroke(isToday ? CogColor.signal : CogColor.hairline, lineWidth: isToday ? 2 : 1))
+            .overlay(Rectangle().stroke(isToday ? CogColor.signal : CogColor.ink.opacity(0.35), lineWidth: isToday ? 2 : 1))
         }
         .buttonStyle(.plain)
         .disabled(entry == nil)
@@ -126,7 +137,7 @@ struct LogView: View {
             (bottom?.dominantColor ?? CogColor.hairline)
         }
         .frame(width: 28, height: 28)
-        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
+        .overlay(Rectangle().stroke(CogColor.ink.opacity(0.35), lineWidth: 1))
     }
 
     private func logLabel(_ entry: WearEntry) -> String {

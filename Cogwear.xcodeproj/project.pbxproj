@@ -19,6 +19,7 @@
 		34FD540033519EEE963559FF /* GearWheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501F2404DDD19A79B48FE2AB /* GearWheelView.swift */; };
 		3AF1BAB0D45C010C25789D2B /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613274738ED5FBB12FB660F1 /* Piece.swift */; };
 		3C975F9225E1E8A04ACDD7FD /* ShakeDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */; };
+		4164754500EADAFDF0785A51 /* InstrumentButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */; };
 		43C4E6AF049BEB8988910DF8 /* EditPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABFC8A33804FD152308269E /* EditPieceView.swift */; };
 		441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE501F01315830404731EBB /* LogView.swift */; };
 		4707CAE5ED4020AD48C3B96D /* FeedbackPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80A1311A70EBBC41FD25D61 /* FeedbackPreferences.swift */; };
@@ -80,6 +81,7 @@
 		9B86BC0C543CD6578E8884CE /* Hairline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hairline.swift; sourceTree = "<group>"; };
 		9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataSeeder.swift; sourceTree = "<group>"; };
 		A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeDetector.swift; sourceTree = "<group>"; };
+		A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentButtons.swift; sourceTree = "<group>"; };
 		ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		AEBA4944DA1214C3302291CD /* Outfit3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit3DView.swift; sourceTree = "<group>"; };
 		B09336840568AA2232CB3E26 /* CogwearApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CogwearApp.swift; sourceTree = "<group>"; };
@@ -259,6 +261,7 @@
 			children = (
 				BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */,
 				9B86BC0C543CD6578E8884CE /* Hairline.swift */,
+				A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */,
 				A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */,
 			);
 			path = Components;
@@ -389,6 +392,7 @@
 				34FD540033519EEE963559FF /* GearWheelView.swift in Sources */,
 				578C0192FF94CACA328D542E /* Hairline.swift in Sources */,
 				C13835F0B619E057A708F20F /* ImageStore.swift in Sources */,
+				4164754500EADAFDF0785A51 /* InstrumentButtons.swift in Sources */,
 				441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */,
 				03EDA6AA9BE71844DA27C698 /* MapView.swift in Sources */,
 				314AB8207EC4FFB80129B168 /* Outfit3DView.swift in Sources */,

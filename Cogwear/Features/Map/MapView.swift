@@ -3,7 +3,6 @@ import SwiftData
 
 struct MapView: View {
     @Environment(SpinSession.self) private var session
-    @Environment(\.modelContext) private var modelContext
     @Query(filter: #Predicate<Piece> { !$0.isArchived }, sort: \Piece.code)
     private var pieces: [Piece]
     @Query private var wears: [WearEntry]
@@ -30,45 +29,51 @@ struct MapView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                CogColor.paper.ignoresSafeArea()
-                if tops.isEmpty || bottoms.isEmpty {
-                    Text("Add tops and bottoms to fill the map")
-                        .font(CogFont.mono(14))
-                        .foregroundStyle(CogColor.secondary)
-                        .padding()
-                } else {
-                    ScrollView([.horizontal, .vertical]) {
-                        LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
-                            Section {
-                                ForEach(tops, id: \.id) { top in
-                                    HStack(spacing: 0) {
-                                        rowHeader(top)
-                                            .frame(width: header, height: cell)
-                                        ForEach(bottoms, id: \.id) { bottom in
-                                            cellView(top: top, bottom: bottom)
-                                                .frame(width: cell, height: cell)
-                                        }
-                                    }
-                                }
-                            } header: {
+        VStack(spacing: 0) {
+            HStack {
+                Text("Wear Map")
+                    .font(CogFont.display(32))
+                    .foregroundStyle(CogColor.ink)
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(CogColor.ink).frame(height: 1.5)
+            }
+
+            if tops.isEmpty || bottoms.isEmpty {
+                Text("Add tops and bottoms to fill the map")
+                    .font(CogFont.mono(14))
+                    .foregroundStyle(CogColor.secondary)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ScrollView([.horizontal, .vertical]) {
+                    LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                        Section {
+                            ForEach(tops, id: \.id) { top in
                                 HStack(spacing: 0) {
-                                    Color.clear.frame(width: header, height: header)
+                                    rowHeader(top).frame(width: header, height: cell)
                                     ForEach(bottoms, id: \.id) { bottom in
-                                        columnHeader(bottom)
-                                            .frame(width: cell, height: header)
+                                        cellView(top: top, bottom: bottom)
+                                            .frame(width: cell, height: cell)
                                     }
                                 }
-                                .background(CogColor.paper)
                             }
+                        } header: {
+                            HStack(spacing: 0) {
+                                Color.clear.frame(width: header, height: header)
+                                ForEach(bottoms, id: \.id) { bottom in
+                                    columnHeader(bottom).frame(width: cell, height: header)
+                                }
+                            }
+                            .background(CogColor.paper)
                         }
                     }
                 }
             }
-            .navigationTitle("Map")
-            .navigationBarTitleDisplayMode(.inline)
         }
+        .background(CogColor.paper)
     }
 
     private func rowHeader(_ top: Piece) -> some View {
@@ -83,7 +88,7 @@ struct MapView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(CogColor.panel)
-        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
+        .cogHairlineBorder(1)
         .accessibilityLabel("Top \(top.code)")
     }
 
@@ -100,7 +105,7 @@ struct MapView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(CogColor.panel)
-        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
+        .cogHairlineBorder(1)
         .accessibilityLabel("Bottom \(bottom.code)")
     }
 
@@ -125,7 +130,6 @@ struct MapView: View {
                     Circle()
                         .fill(CogColor.ink)
                         .frame(width: 6, height: 6)
-                        .accessibilityHidden(true)
                 }
             }
             .overlay {
@@ -134,7 +138,7 @@ struct MapView: View {
                 } else if isCurrent {
                     Rectangle().stroke(CogColor.ink, lineWidth: 2)
                 } else {
-                    Rectangle().stroke(CogColor.hairline, lineWidth: 1)
+                    Rectangle().stroke(CogColor.ink.opacity(0.25), lineWidth: 1)
                 }
             }
         }

@@ -18,89 +18,91 @@ struct ClosetView: View {
     private var hasPlaceholders: Bool { pieces.contains(where: \.isPlaceholder) }
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                CogColor.paper.ignoresSafeArea()
-                List {
-                    if hasPlaceholders {
-                        Section {
-                            Button("Remove sample garments") {
-                                showRemovePlaceholders = true
-                            }
-                            .foregroundStyle(CogColor.signal)
-                        }
-                    }
+        VStack(spacing: 0) {
+            screenHeader
 
-                    section(title: PieceKind.top.sectionTitle, items: tops)
-                    section(title: PieceKind.bottom.sectionTitle, items: bottoms)
-                }
-                .listStyle(.plain)
-                .scrollContentBackground(.hidden)
-            }
-            .navigationTitle("Closet")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        markLaundryDone()
-                    } label: {
-                        Text(dirtyCount == 0 ? "Laundry done" : "Laundry done (\(dirtyCount))")
-                            .cogLabelStyle()
-                            .foregroundStyle(dirtyCount == 0 ? CogColor.secondary : CogColor.signal)
+            List {
+                if hasPlaceholders {
+                    Section {
+                        Button("Remove sample garments") {
+                            showRemovePlaceholders = true
+                        }
+                        .foregroundStyle(CogColor.signal)
+                        .font(CogFont.label(11))
                     }
-                    .disabled(dirtyCount == 0 && laundryUndoIDs.isEmpty)
-                    .accessibilityLabel(dirtyCount == 0 ? "Laundry done" : "Laundry done, \(dirtyCount) dirty")
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showAdd = true
-                    } label: {
-                        Image(systemName: "plus")
-                            .foregroundStyle(CogColor.ink)
-                    }
-                    .frame(minWidth: 44, minHeight: 44)
-                    .accessibilityLabel("Add garments")
+
+                section(title: PieceKind.top.sectionTitle, items: tops)
+                section(title: PieceKind.bottom.sectionTitle, items: bottoms)
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+        }
+        .background(CogColor.paper)
+        .sheet(isPresented: $showAdd) { AddPieceFlowView() }
+        .sheet(item: $editing) { piece in EditPieceView(piece: piece) }
+        .confirmationDialog(
+            "Delete \(confirmDelete?.code ?? "")?",
+            isPresented: Binding(
+                get: { confirmDelete != nil },
+                set: { if !$0 { confirmDelete = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) {
+                if let confirmDelete { delete(confirmDelete) }
+            }
+            Button("Cancel", role: .cancel) { confirmDelete = nil }
+        }
+        .confirmationDialog(
+            "Remove all sample garments?",
+            isPresented: $showRemovePlaceholders,
+            titleVisibility: .visible
+        ) {
+            Button("Remove samples", role: .destructive) {
+                try? SampleDataSeeder.removePlaceholders(in: modelContext)
+            }
+            Button("Cancel", role: .cancel) {}
+        }
+        .overlay(alignment: .bottom) {
+            if !laundryUndoIDs.isEmpty {
+                HStack {
+                    Text("Cleared \(laundryUndoIDs.count) dirty")
+                        .font(CogFont.mono(13))
+                    Spacer()
+                    Button("Undo") { restoreDirty() }
+                        .font(CogFont.label(11))
+                        .tracking(2)
+                        .textCase(.uppercase)
+                        .foregroundStyle(CogColor.signal)
+                        .frame(minWidth: 44, minHeight: 44)
                 }
+                .padding(12)
+                .background(CogColor.panel)
+                .cogHairlineBorder(1)
+                .padding()
             }
-            .overlay(alignment: .bottom) {
-                if !laundryUndoIDs.isEmpty {
-                    UndoBanner(message: "Cleared \(laundryUndoIDs.count) dirty") {
-                        laundryUndoIDs = []
-                    } onUndo: {
-                        restoreDirty()
-                    }
-                    .padding()
-                }
+        }
+    }
+
+    private var screenHeader: some View {
+        HStack {
+            Text("Closet")
+                .font(CogFont.display(32))
+                .foregroundStyle(CogColor.ink)
+            Spacer()
+            Button(dirtyCount == 0 ? "Laundry done" : "Laundry done (\(dirtyCount))") {
+                markLaundryDone()
             }
-            .sheet(isPresented: $showAdd) {
-                AddPieceFlowView()
-            }
-            .sheet(item: $editing) { piece in
-                EditPieceView(piece: piece)
-            }
-            .confirmationDialog(
-                "Delete \(confirmDelete?.code ?? "")?",
-                isPresented: Binding(
-                    get: { confirmDelete != nil },
-                    set: { if !$0 { confirmDelete = nil } }
-                ),
-                titleVisibility: .visible
-            ) {
-                Button("Delete", role: .destructive) {
-                    if let confirmDelete { delete(confirmDelete) }
-                }
-                Button("Cancel", role: .cancel) { confirmDelete = nil }
-            }
-            .confirmationDialog(
-                "Remove all sample garments?",
-                isPresented: $showRemovePlaceholders,
-                titleVisibility: .visible
-            ) {
-                Button("Remove samples", role: .destructive) {
-                    try? SampleDataSeeder.removePlaceholders(in: modelContext)
-                }
-                Button("Cancel", role: .cancel) {}
-            }
+            .buttonStyle(OutlinedInkButtonStyle())
+            .disabled(dirtyCount == 0 && laundryUndoIDs.isEmpty)
+            Button("+ Add") { showAdd = true }
+                .buttonStyle(FilledInkButtonStyle())
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(CogColor.ink).frame(height: 1.5)
         }
     }
 
@@ -112,41 +114,34 @@ struct ClosetView: View {
                     .foregroundStyle(CogColor.secondary)
                     .font(CogFont.mono(14))
             } else {
-                ForEach(items) { piece in
-                    Button {
-                        editing = piece
-                    } label: {
-                        ClosetRow(piece: piece)
-                    }
-                    .buttonStyle(.plain)
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                        Button(role: .destructive) {
-                            confirmDelete = piece
-                        } label: {
-                            Label("Delete", systemImage: "trash")
+                ForEach(items, id: \.id) { piece in
+                    Button { editing = piece } label: { ClosetRow(piece: piece) }
+                        .buttonStyle(.plain)
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                            Button(role: .destructive) { confirmDelete = piece } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                            Button {
+                                piece.isArchived = true
+                                try? modelContext.save()
+                            } label: {
+                                Label("Archive", systemImage: "archivebox")
+                            }
                         }
-                        Button {
-                            piece.isArchived = true
-                            try? modelContext.save()
-                        } label: {
-                            Label("Archive", systemImage: "archivebox")
+                        .swipeActions(edge: .leading) {
+                            Button {
+                                piece.isDirty.toggle()
+                                try? modelContext.save()
+                            } label: {
+                                Label(piece.isDirty ? "Clean" : "Dirty", systemImage: "drop")
+                            }
+                            .tint(CogColor.signal)
                         }
-                        .tint(CogColor.secondary)
-                    }
-                    .swipeActions(edge: .leading) {
-                        Button {
-                            piece.isDirty.toggle()
-                            try? modelContext.save()
-                        } label: {
-                            Label(piece.isDirty ? "Clean" : "Dirty", systemImage: "drop")
-                        }
-                        .tint(CogColor.signal)
-                    }
                 }
             }
         } header: {
             Text(title)
-                .cogLabelStyle()
+                .cogLabelStyle(11)
         }
     }
 
@@ -185,7 +180,7 @@ private struct ClosetRow: View {
                 .frame(width: 56, height: 68)
                 .padding(6)
                 .background(CogColor.panel)
-                .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
+                .cogHairlineBorder(1)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(piece.code)
@@ -214,29 +209,3 @@ private struct ClosetRow: View {
         .accessibilityLabel(piece.accessibilityLabel + ", worn \(piece.timesWorn) times")
     }
 }
-
-private struct UndoBanner: View {
-    let message: String
-    var onDismiss: () -> Void
-    var onUndo: () -> Void
-
-    var body: some View {
-        HStack {
-            Text(message)
-                .font(CogFont.mono(13))
-                .foregroundStyle(CogColor.ink)
-            Spacer()
-            Button("Undo", action: onUndo)
-                .font(CogFont.label(11))
-                .tracking(2)
-                .textCase(.uppercase)
-                .foregroundStyle(CogColor.signal)
-                .frame(minWidth: 44, minHeight: 44)
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
-        .background(CogColor.panel)
-        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
-    }
-}
-
