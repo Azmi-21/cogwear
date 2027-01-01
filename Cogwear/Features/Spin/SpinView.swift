@@ -150,109 +150,103 @@ struct SpinView: View {
     }
 
     private var outfitPlate: some View {
-        HStack(alignment: .top, spacing: 0) {
-            Button(action: spin) {
-                VStack(spacing: 6) {
-                    Text("Spin")
-                        .font(CogFont.display(42))
-                        .foregroundStyle(.white)
-                    Text("Shake")
-                        .font(CogFont.label(9))
-                        .tracking(2)
-                        .textCase(.uppercase)
-                        .foregroundStyle(.white.opacity(0.85))
-                }
-            }
-            .buttonStyle(SignalBlockButtonStyle())
-            .frame(width: 112, height: 112)
-            .disabled(!canSpinAny)
-            .accessibilityIdentifier("spinButton")
-            .accessibilityHint("Spins unheld wheels to a random clean piece")
-
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(codeLine)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                (
+                    Text((selectedTop?.code) ?? "—")
                         .font(CogFont.display(28))
                         .foregroundStyle(CogColor.ink)
-                        .accessibilityLabel("Outfit \(codeLine)")
-                    Text(colourLine.uppercased())
-                        .font(CogFont.label(9))
-                        .tracking(1.4)
+                    + Text(" × ")
+                        .font(CogFont.display(28))
                         .foregroundStyle(CogColor.secondary)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 3)
-                        .overlay(Rectangle().stroke(CogColor.ink.opacity(0.35), lineWidth: 1))
-                    Spacer(minLength: 0)
-                    Button("3D") { show3D = true }
-                        .buttonStyle(OutlinedInkButtonStyle())
-                        .disabled(selectedTop == nil || selectedBottom == nil)
-                }
+                    + Text((selectedBottom?.code) ?? "—")
+                        .font(CogFont.display(28))
+                        .foregroundStyle(CogColor.ink)
+                )
+                .accessibilityLabel("Outfit \(codeLine)")
 
-                pieceLine(selectedTop)
-                pieceLine(selectedBottom)
-
-                HStack(spacing: 8) {
-                    holdDirtyChip(kind: .top, piece: selectedTop)
-                    holdDirtyChip(kind: .bottom, piece: selectedBottom)
-                    Spacer(minLength: 0)
-                    Button("Wear today") { logWear() }
-                        .buttonStyle(OutlinedInkButtonStyle())
-                        .disabled(selectedTop == nil || selectedBottom == nil)
-                }
+                Text(colourLine)
+                    .font(CogFont.label(10))
+                    .tracking(1.2)
+                    .textCase(.uppercase)
+                    .foregroundStyle(CogColor.secondary)
+                Spacer(minLength: 0)
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, minHeight: 112, alignment: .leading)
+
+            nameRow(piece: selectedTop, kind: .top)
+            nameRow(piece: selectedBottom, kind: .bottom)
+
+            HStack(spacing: 8) {
+                Button(action: spin) {
+                    HStack(spacing: 8) {
+                        Text("Spin")
+                            .font(CogFont.display(26))
+                            .foregroundStyle(.white)
+                        Text("Shake")
+                            .font(CogFont.label(9))
+                            .tracking(1.6)
+                            .textCase(.uppercase)
+                            .foregroundStyle(.white.opacity(0.85))
+                    }
+                }
+                .buttonStyle(SignalBlockButtonStyle())
+                .frame(maxWidth: .infinity)
+                .frame(height: 42)
+                .disabled(!canSpinAny)
+                .accessibilityIdentifier("spinButton")
+
+                Button("3D") { show3D = true }
+                    .buttonStyle(OutlinedInkButtonStyle())
+                    .frame(height: 42)
+                    .disabled(selectedTop == nil || selectedBottom == nil)
+
+                Button("Wear today") { logWear() }
+                    .buttonStyle(FilledInkButtonStyle())
+                    .frame(height: 42)
+                    .disabled(selectedTop == nil || selectedBottom == nil)
+            }
         }
+        .padding(10)
         .background(CogColor.panel)
-        .overlay(Rectangle().stroke(CogColor.ink, lineWidth: 1.5))
+        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
         .padding(.horizontal, 10)
         .padding(.bottom, 8)
     }
 
-    private func pieceLine(_ piece: Piece?) -> some View {
-        Group {
-            if let piece {
-                Text(detailLine(piece))
-                    .font(CogFont.mono(12))
-                    .foregroundStyle(CogColor.ink)
-                    .lineLimit(2)
-            } else {
-                Text("Add a piece")
-                    .font(CogFont.mono(12))
-                    .foregroundStyle(CogColor.secondary)
-            }
-        }
-    }
-
-    private func detailLine(_ piece: Piece) -> String {
-        var parts = ["\(piece.code) \(piece.name)"]
-        if let brand = piece.brand, !brand.isEmpty {
-            parts.append(brand)
-        }
-        return parts.joined(separator: " — ")
-    }
-
-    private func holdDirtyChip(kind: PieceKind, piece: Piece?) -> some View {
+    private func nameRow(piece: Piece?, kind: PieceKind) -> some View {
         let held = kind == .top ? session.holdTop : session.holdBottom
         let dirty = piece?.isDirty ?? false
-        let prefix = kind == .top ? "T" : "B"
-        return HStack(spacing: 4) {
-            Button(held ? "\(prefix)·Held" : "\(prefix)·Hold") {
+        return HStack(spacing: 6) {
+            if let piece {
+                (Text(piece.code + " ").font(CogFont.label(11)).foregroundStyle(CogColor.ink)
+                 + Text(pieceDetail(piece)).font(CogFont.mono(12)).foregroundStyle(CogColor.secondary))
+                    .lineLimit(1)
+            } else {
+                Text(kind == .top ? "No tops yet · add one" : "No bottoms yet · add one")
+                    .font(CogFont.mono(12))
+                    .foregroundStyle(CogColor.muted)
+            }
+            Spacer(minLength: 0)
+            Button(held ? "Held" : "Hold") {
                 bindingHold(kind).wrappedValue.toggle()
             }
             .buttonStyle(OutlinedInkButtonStyle(active: held))
             .disabled(piece == nil || !SpinEngine.canHold(pieces: snapshots, kind: kind) || isBusy)
-            .fixedSize()
 
-            Button(dirty ? "\(prefix)·Dirty" : "\(prefix)·Dirt") {
+            Button(dirty ? "Dirty" : "Mark dirty") {
                 piece?.isDirty.toggle()
                 try? modelContext.save()
             }
             .buttonStyle(OutlinedInkButtonStyle(active: dirty, signalWhenActive: true))
             .disabled(piece == nil || isBusy)
-            .fixedSize()
-            .accessibilityLabel(dirty ? "\(kind.sectionTitle) dirty" : "Mark \(kind.sectionTitle) dirty")
         }
+    }
+
+    private func pieceDetail(_ piece: Piece) -> String {
+        if let brand = piece.brand, !brand.isEmpty {
+            return piece.name + " — " + brand
+        }
+        return piece.name
     }
 
     private var isBusy: Bool { spinningTop || spinningBottom }
@@ -304,6 +298,8 @@ struct SpinView: View {
             name: piece.name,
             fileName: piece.cutOutFileName,
             isDirty: piece.isDirty,
+            spanWidth: piece.spanWidth,
+            centerLineX: piece.centerLineX,
             accessibilityLabel: piece.accessibilityLabel
         )
     }
@@ -413,8 +409,8 @@ struct SpinHeaderBar: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Cogwear")
-                        .font(CogFont.display(28))
+                    Text("Hunting Tooth")
+                        .font(CogFont.display(26))
                         .foregroundStyle(CogColor.ink)
                     Text("Closet movement")
                         .font(CogFont.label(9))

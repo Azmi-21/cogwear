@@ -19,6 +19,11 @@ targets:
       - path: Fonts
         buildPhase: resources
         type: folder
+      - path: Cogwear/Resources/SampleGarments
+        buildPhase: resources
+        type: folder
+        excludes:
+          - "**/.DS_Store"
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.cogwear.app
       PRODUCT_NAME: Cogwear

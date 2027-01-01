@@ -1,53 +1,83 @@
 import SwiftUI
 
-enum AppTab: Hashable {
-    case spin, log, map, closet
+enum AppSheet: String, Hashable {
+    case log, map, closet
 }
 
 struct RootTabView: View {
-    @State private var tab: AppTab = .spin
+    @State private var sheet: AppSheet?
 
     var body: some View {
-        VStack(spacing: 0) {
-            Group {
-                switch tab {
-                case .spin:
-                    SpinView(onAdd: { tab = .closet }, showsChrome: true)
-                case .log:
-                    LogView()
-                case .map:
-                    MapView()
-                case .closet:
-                    ClosetView()
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        GeometryReader { geo in
+            ZStack(alignment: .bottom) {
+                SpinView(onAdd: { sheet = .closet }, showsChrome: true)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.bottom, 46)
 
-            InstrumentTabBar(tab: $tab)
+                if sheet != nil {
+                    Color.black.opacity(0.28)
+                        .ignoresSafeArea()
+                        .onTapGesture { sheet = nil }
+                        .transition(.opacity)
+                }
+
+                if let sheet {
+                    sheetContent(sheet)
+                        .frame(maxWidth: .infinity)
+                        .frame(maxHeight: geo.size.height * 0.72, alignment: .top)
+                        .background(CogColor.paper)
+                        .overlay(alignment: .top) {
+                            Rectangle().fill(CogColor.ink).frame(height: 1.5)
+                        }
+                        .padding(.bottom, 46)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+
+                InstrumentTabBar(sheet: $sheet)
+            }
+            .background(CogColor.paper.ignoresSafeArea())
+            .animation(.easeOut(duration: 0.22), value: sheet)
+            .background {
+                ShakeInstaller()
+                    .frame(width: 0, height: 0)
+                    .accessibilityHidden(true)
+            }
         }
-        .background(CogColor.paper.ignoresSafeArea())
-        .background {
-            ShakeInstaller()
-                .frame(width: 0, height: 0)
-                .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func sheetContent(_ sheet: AppSheet) -> some View {
+        switch sheet {
+        case .log:
+            LogView()
+        case .map:
+            MapView()
+        case .closet:
+            ClosetView()
         }
     }
 }
 
 struct InstrumentTabBar: View {
-    @Binding var tab: AppTab
+    @Binding var sheet: AppSheet?
 
     var body: some View {
         HStack(spacing: 0) {
-            tabButton("Log", selected: tab == .log) { tab = .log }
-            tabButton("Wear Map", selected: tab == .map) { tab = .map }
-            tabButton("Closet", selected: tab == .closet) { tab = .closet }
+            tabButton("Log", selected: sheet == .log) {
+                sheet = sheet == .log ? nil : .log
+            }
+            tabButton("Wear Map", selected: sheet == .map) {
+                sheet = sheet == .map ? nil : .map
+            }
+            tabButton("Closet", selected: sheet == .closet) {
+                sheet = sheet == .closet ? nil : .closet
+            }
         }
-        .frame(height: 44)
+        .frame(height: 46)
         .overlay(alignment: .top) {
-            Rectangle().fill(CogColor.ink).frame(height: 1.5)
+            Rectangle().fill(CogColor.hairline).frame(height: 1)
         }
-        .background(CogColor.paper.opacity(0.96))
+        .background(CogColor.paper)
     }
 
     private func tabButton(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
@@ -56,12 +86,13 @@ struct InstrumentTabBar: View {
                 .font(CogFont.label(11))
                 .tracking(2)
                 .textCase(.uppercase)
-                .foregroundStyle(selected ? CogColor.signal : CogColor.ink)
+                .foregroundStyle(selected ? CogColor.paper : CogColor.ink)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(selected ? CogColor.signal.opacity(0.08) : Color.clear)
+                .background(selected ? CogColor.ink : Color.clear)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .frame(minHeight: 44)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

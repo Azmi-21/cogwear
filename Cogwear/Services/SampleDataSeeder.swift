@@ -2,45 +2,63 @@ import Foundation
 import SwiftData
 import UIKit
 
+/// Demo closet from the Hunting Tooth Claude artifact (`Reference/artifact/app.js`).
 enum SampleDataSeeder {
-    private static let seededKey = "cogwear.didSeedPlaceholders"
+    private static let seededKey = "cogwear.didSeedPlaceholders.v2"
+
+    private struct DemoSpec {
+        let kind: PieceKind
+        let code: String
+        let name: String
+        let brand: String?
+        let hex: Int
+        let lightness: Double
+        let span: Double
+        let hemY: Double
+        let centerX: Double
+    }
+
+    private static let demos: [DemoSpec] = [
+        .init(kind: .top, code: "KN-01", name: "Zip cardigan, charcoal rib", brand: "JW Anderson × Uniqlo", hex: 0x4A4A50, lightness: 0.24, span: 0.62, hemY: 0.92, centerX: 0.527),
+        .init(kind: .top, code: "HD-01", name: "Zip hoodie, navy", brand: "Tommy Hilfiger", hex: 0x2C3047, lightness: 0.21, span: 0.62, hemY: 0.92, centerX: 0.50),
+        .init(kind: .top, code: "TS-02", name: "Half-zip, black rib", brand: nil, hex: 0x151515, lightness: 0.04, span: 0.60, hemY: 0.95, centerX: 0.50),
+        .init(kind: .top, code: "KN-02", name: "Half-zip, brown", brand: "Le 31", hex: 0x5B3B2D, lightness: 0.26, span: 0.64, hemY: 0.95, centerX: 0.50),
+        .init(kind: .top, code: "PO-01", name: "Striped polo, red", brand: nil, hex: 0xA81D1E, lightness: 0.34, span: 0.66, hemY: 0.92, centerX: 0.46),
+        .init(kind: .top, code: "OS-01", name: "Crewneck knit, black", brand: nil, hex: 0x242328, lightness: 0.13, span: 0.62, hemY: 0.92, centerX: 0.52),
+        .init(kind: .top, code: "KN-03", name: "Knit polo, grey", brand: "H&M", hex: 0x6A6660, lightness: 0.35, span: 0.58, hemY: 0.92, centerX: 0.44),
+        .init(kind: .bottom, code: "CG-01", name: "Cargo pant, brown", brand: nil, hex: 0x5D4638, lightness: 0.31, span: 0.62, hemY: 0.94, centerX: 0.50),
+        .init(kind: .bottom, code: "DN-01", name: "Wide jean, indigo", brand: nil, hex: 0x2A3A68, lightness: 0.22, span: 0.50, hemY: 0.94, centerX: 0.45),
+        .init(kind: .bottom, code: "EZ-02", name: "Drawstring trouser, black", brand: nil, hex: 0x2B2827, lightness: 0.16, span: 0.63, hemY: 0.94, centerX: 0.477),
+        .init(kind: .bottom, code: "EZ-01", name: "Easy pant, washed navy", brand: nil, hex: 0x3C3D4A, lightness: 0.23, span: 0.47, hemY: 0.94, centerX: 0.508)
+    ]
 
     static func seedIfNeeded(in context: ModelContext) {
         if UserDefaults.standard.bool(forKey: seededKey) { return }
 
         let descriptor = FetchDescriptor<Piece>()
         let count = (try? context.fetchCount(descriptor)) ?? 0
-        guard count == 0 else {
+        if count > 0 {
             UserDefaults.standard.set(true, forKey: seededKey)
             return
         }
 
-        let samples: [(PieceKind, String, String, UIColor, Double, Double)] = [
-            (.top, "TP-01", "White Tee", UIColor(red: 0.91, green: 0.90, blue: 0.88, alpha: 1), 0.90, 0.62),
-            (.top, "TP-02", "Navy Knit", UIColor(red: 0.11, green: 0.16, blue: 0.27, alpha: 1), 0.22, 0.58),
-            (.top, "TP-03", "Clay Shirt", UIColor(red: 0.70, green: 0.45, blue: 0.34, alpha: 1), 0.48, 0.60),
-            (.bottom, "BT-01", "Charcoal Trouser", UIColor(red: 0.17, green: 0.17, blue: 0.18, alpha: 1), 0.20, 0.48),
-            (.bottom, "BT-02", "Stone Chino", UIColor(red: 0.76, green: 0.72, blue: 0.64, alpha: 1), 0.72, 0.50),
-            (.bottom, "BT-03", "Ink Denim", UIColor(red: 0.10, green: 0.14, blue: 0.20, alpha: 1), 0.18, 0.46)
-        ]
-
-        for sample in samples {
-            let image = GarmentRenderer.render(kind: sample.0, fill: sample.3)
-            let fileName = ImageStore.makeFileName(prefix: sample.1.lowercased())
+        for demo in demos {
+            guard let image = loadBundled(code: demo.code) else { continue }
+            let fileName = ImageStore.makeFileName(prefix: demo.code.lowercased())
             try? ImageStore.save(image, fileName: fileName)
-            let hex = sample.3.rgbHex
-            let piece = Piece(
-                kind: sample.0,
-                code: sample.1,
-                name: sample.2,
+            context.insert(Piece(
+                kind: demo.kind,
+                code: demo.code,
+                name: demo.name,
+                brand: demo.brand,
                 cutOutFileName: fileName,
-                dominantColorHex: hex,
-                lightness: sample.4,
-                spanWidth: sample.5,
-                hemY: sample.0 == .top ? 0.90 : 0.94,
+                dominantColorHex: demo.hex,
+                lightness: demo.lightness,
+                centerLineX: demo.centerX,
+                spanWidth: demo.span,
+                hemY: demo.hemY,
                 isPlaceholder: true
-            )
-            context.insert(piece)
+            ))
         }
 
         try? context.save()
@@ -57,15 +75,12 @@ enum SampleDataSeeder {
         }
         try context.save()
     }
-}
 
-private extension UIColor {
-    var rgbHex: Int {
-        var r: CGFloat = 0
-        var g: CGFloat = 0
-        var b: CGFloat = 0
-        var a: CGFloat = 0
-        getRed(&r, green: &g, blue: &b, alpha: &a)
-        return (Int(r * 255) << 16) | (Int(g * 255) << 8) | Int(b * 255)
+    private static func loadBundled(code: String) -> UIImage? {
+        if let url = Bundle.main.url(forResource: code, withExtension: "png", subdirectory: "SampleGarments")
+            ?? Bundle.main.url(forResource: code, withExtension: "png") {
+            return UIImage(contentsOfFile: url.path)
+        }
+        return nil
     }
 }

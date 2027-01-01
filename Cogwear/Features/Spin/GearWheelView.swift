@@ -6,6 +6,8 @@ struct WheelPiece: Identifiable, Equatable {
     let name: String
     let fileName: String
     let isDirty: Bool
+    let spanWidth: Double
+    let centerLineX: Double
     let accessibilityLabel: String
 }
 
@@ -28,25 +30,35 @@ struct GearWheelView: View {
     @State private var spinTask: Task<Void, Never>?
     @State private var lastTickIndex: Int = 0
 
-    private let stepBase: Double = 0.48
+    private var stepBase: Double {
+        2 * .pi / Double(max(pieces.count, 7))
+    }
 
     var body: some View {
         GeometryReader { geo in
-            let radius = max(geo.size.width * 0.95, geo.size.height * 0.72)
+            let pitch = min(geo.size.width * 0.58, geo.size.height * 0.48)
+            let toothN = max(pieces.count, 7)
+            let radius = CGFloat(toothN) * pitch / (2 * .pi)
             let center = wheelCenter(in: geo.size, radius: radius)
 
             ZStack {
-                // Nested schematic rings
-                ForEach(0..<3, id: \.self) { ring in
-                    let r = radius - CGFloat(ring) * 28
-                    GearOutline(center: center, radius: r, toothCount: max(28 - ring * 4, 16))
-                        .stroke(CogColor.gear, lineWidth: ring == 0 ? 1.2 : 0.8)
-                }
-                .allowsHitTesting(false)
+                GearOutline(center: center, radius: radius, toothCount: toothN * 5)
+                    .fill(Color.white.opacity(0.46))
+                    .overlay(
+                        GearOutline(center: center, radius: radius, toothCount: toothN * 5)
+                            .stroke(CogColor.gear, lineWidth: 1)
+                    )
+                    .allowsHitTesting(false)
+
+                Circle()
+                    .stroke(CogColor.gear, style: StrokeStyle(lineWidth: 1, dash: [2, 6]))
+                    .frame(width: radius * 2, height: radius * 2)
+                    .position(center)
+                    .allowsHitTesting(false)
 
                 Circle()
                     .stroke(CogColor.gear, lineWidth: 0.8)
-                    .frame(width: radius * 0.22, height: radius * 0.22)
+                    .frame(width: max(pitch * 0.4, 28), height: max(pitch * 0.4, 28))
                     .position(center)
                     .allowsHitTesting(false)
 
@@ -57,7 +69,7 @@ struct GearWheelView: View {
                     ForEach(Array(pieces.enumerated()), id: \.element.id) { index, piece in
                         let delta = normalizedDelta(angleFor(index: index) + angle + dragAngle)
                         if abs(delta) < 1.45 {
-                            garment(piece: piece, delta: delta, radius: radius, center: center)
+                            garment(piece: piece, delta: delta, radius: radius, pitch: pitch, center: center)
                                 .onTapGesture {
                                     guard !isSpinning else { return }
                                     select(index: index, animated: true)
@@ -68,9 +80,12 @@ struct GearWheelView: View {
 
                 PointerMark()
                     .fill(CogColor.signal)
-                    .frame(width: 11, height: 14)
-                    .rotationEffect(.degrees(kind == .top ? 180 : 0))
-                    .position(x: geo.size.width / 2, y: kind == .top ? stageY(in: geo.size) + 78 : stageY(in: geo.size) - 78)
+                    .frame(width: 12, height: 12)
+                    .rotationEffect(.degrees(kind == .top ? 90 : -90))
+                    .position(
+                        x: geo.size.width / 2 + (kind == .top ? -0.44 : 0.44) * pitch,
+                        y: stageY(in: geo.size)
+                    )
                     .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
@@ -134,34 +149,59 @@ struct GearWheelView: View {
     }
 
     private func stageY(in size: CGSize) -> CGFloat {
-        kind == .top ? size.height * 0.58 : size.height * 0.42
+        kind == .top ? size.height * 0.46 : size.height * 0.54
     }
 
-    private func garment(piece: WheelPiece, delta: Double, radius: CGFloat, center: CGPoint) -> some View {
+    private func garment(piece: WheelPiece, delta: Double, radius: CGFloat, pitch: CGFloat, center: CGPoint) -> some View {
         let t = min(1, abs(delta) / 1.15)
         let scale = max(0.42, 1.0 - 0.4 * t)
-        let opacity = max(0.2, 1.0 - 0.7 * t)
-        let tilt = delta * 0.4
+        let opacity = max(0.18, 1.0 - 0.72 * t)
+        let tilt = delta * 0.35
         let itemAngle = rimAngle(delta: delta)
-        let x = center.x + CGFloat(cos(itemAngle)) * radius
-        let y = center.y + CGFloat(sin(itemAngle)) * radius
-        let tagRadius = radius + 18
-        let tagX = center.x + CGFloat(cos(itemAngle)) * tagRadius
-        let tagY = center.y + CGFloat(sin(itemAngle)) * tagRadius
+        let span = max(0.35, min(piece.spanWidth, 0.95))
+        let width = (kind == .top ? 0.50 : 0.40) * pitch / span
+        let height = width * 1.28
+        let anchorX = max(0.05, min(piece.centerLineX, 0.95))
+        let rimX = center.x + CGFloat(cos(itemAngle)) * radius
+        let rimY = center.y + CGFloat(sin(itemAngle)) * radius
+        // Tops hang from the hem (bottom of image); bottoms hang from the waist (top of image).
+        let x = rimX + (0.5 - anchorX) * width * scale
+        let y = kind == .top ? rimY - height * scale * 0.5 : rimY + height * scale * 0.5
+        // Match artifact tags: tops above the cut-out, bottoms to the right of it.
+        let tagX = kind == .top ? x : x + width * scale * 0.55
+        let tagY = kind == .top ? y - height * scale * 0.55 : y - height * scale * 0.35
 
         return ZStack {
-            GarmentImageView(fileName: piece.fileName, showsShadow: t < 0.22)
-                .frame(width: kind == .top ? 150 : 140, height: kind == .top ? 190 : 200)
-                .scaleEffect(scale)
-                .opacity(piece.isDirty ? opacity * 0.4 : opacity)
-                .rotationEffect(.radians(tilt))
-                .position(x: x, y: y)
+            ZStack {
+                GarmentImageView(fileName: piece.fileName, showsShadow: t < 0.22)
+                    .frame(width: width, height: height)
+                    .opacity(piece.isDirty ? opacity * 0.4 : opacity)
+
+                if piece.isDirty {
+                    Text("Dirty")
+                        .font(CogFont.display(18))
+                        .tracking(2)
+                        .textCase(.uppercase)
+                        .foregroundStyle(CogColor.signal)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(CogColor.paper.opacity(0.88))
+                        .overlay(Rectangle().stroke(CogColor.signal, lineWidth: 2))
+                        .rotationEffect(.degrees(-10))
+                        .opacity(max(0.35, 1 - t * 0.75))
+                }
+            }
+            .scaleEffect(scale)
+            .rotationEffect(.radians(tilt))
+            .position(x: x, y: y)
 
             Text(piece.code)
                 .font(CogFont.label(8))
                 .tracking(0.6)
-                .foregroundStyle(CogColor.ink.opacity(max(0.35, 1 - t)))
-                .rotationEffect(.radians(itemAngle + (kind == .top ? .pi / 2 : -.pi / 2)))
+                .foregroundStyle(
+                    (piece.isDirty ? CogColor.signal : CogColor.secondary)
+                        .opacity(max(0.35, 1 - t))
+                )
                 .position(x: tagX, y: tagY)
                 .allowsHitTesting(false)
         }

@@ -33,7 +33,13 @@ struct CogwearApp: App {
                 .environment(feedback)
                 .preferredColorScheme(.light)
                 .task {
-                    SampleDataSeeder.seedIfNeeded(in: ModelContext(container))
+                    let context = ModelContext(container)
+                    let defaults = UserDefaults.standard
+                    if !defaults.bool(forKey: "cogwear.didSeedPlaceholders.v2") {
+                        try? SampleDataSeeder.removePlaceholders(in: context)
+                        defaults.removeObject(forKey: "cogwear.didSeedPlaceholders")
+                    }
+                    SampleDataSeeder.seedIfNeeded(in: context)
                 }
         }
         .modelContainer(container)

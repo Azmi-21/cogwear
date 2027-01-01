@@ -10,25 +10,32 @@
 		03EDA6AA9BE71844DA27C698 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68DDE3C8038568BFABEFEE1 /* MapView.swift */; };
 		061591472725D17A98E7672D /* SpinSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13ED7C6E8669416EC9A84E82 /* SpinSession.swift */; };
 		062445F91B840CDCC43AE2A9 /* SampleDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */; };
+		06404A3C5DDCD47703E50AE6 /* EZ-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 38CCAEC246A9349BDD05C6AE /* EZ-02.png */; };
+		0C86E2092C513F3343B1F1D0 /* PO-01.png in Resources */ = {isa = PBXBuildFile; fileRef = F509A7CB1EC6B06302A29CE4 /* PO-01.png */; };
 		0E495A0535133AAEDCB92290 /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA404BCE38E75BEE33912A14 /* DayKey.swift */; };
 		11696EFAF4B36E6783655EAD /* SpinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B10B5AD2B391D2522AD697 /* SpinView.swift */; };
 		15F880D9132241A6C70B9557 /* SpinEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63323D9E58F055565662E5B3 /* SpinEngineTests.swift */; };
 		1939E34AF7152147A4C43D50 /* CodeAllocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CFF8A8B3A1855A22590BB3 /* CodeAllocator.swift */; };
+		2D93F07C601E1DC4F4AEE783 /* EZ-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C2484D150E8F68EDBC6EB69 /* EZ-01.png */; };
 		2E4C6D208D89E7BC80C03B35 /* PieceKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBB8039C61F1CDB66464407 /* PieceKind.swift */; };
 		314AB8207EC4FFB80129B168 /* Outfit3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBA4944DA1214C3302291CD /* Outfit3DView.swift */; };
 		34FD540033519EEE963559FF /* GearWheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501F2404DDD19A79B48FE2AB /* GearWheelView.swift */; };
 		3AF1BAB0D45C010C25789D2B /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613274738ED5FBB12FB660F1 /* Piece.swift */; };
 		3C975F9225E1E8A04ACDD7FD /* ShakeDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */; };
 		4164754500EADAFDF0785A51 /* InstrumentButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */; };
+		433861F462043CDF793F81FB /* KN-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 942D5E3504A1DB61BDCB79A7 /* KN-03.png */; };
 		43C4E6AF049BEB8988910DF8 /* EditPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABFC8A33804FD152308269E /* EditPieceView.swift */; };
 		441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE501F01315830404731EBB /* LogView.swift */; };
 		4707CAE5ED4020AD48C3B96D /* FeedbackPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80A1311A70EBBC41FD25D61 /* FeedbackPreferences.swift */; };
 		4853D1DEC2182EA603D28A3B /* ReviewPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D9089FD20E426A7E596CC4 /* ReviewPieceView.swift */; };
 		49871E6ADBE8464C9EAEF344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE5A6280953167C6CCBF8034 /* Assets.xcassets */; };
 		516DA4D1B8E5EBC049311409 /* FontRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D646A0C62F7354F9DA55DD5 /* FontRegistration.swift */; };
+		520933BF6C0348C492773495 /* OS-01.png in Resources */ = {isa = PBXBuildFile; fileRef = FFBB37BA567F60FDE4439B87 /* OS-01.png */; };
+		531CFAD4921007972585168D /* DN-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B9ED9BC3622493CD4CE3BFD /* DN-01.png */; };
 		54019C1A2BD74FF19F8CCF23 /* ClosetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A682A0543C8589F366D017 /* ClosetView.swift */; };
 		578C0192FF94CACA328D542E /* Hairline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B86BC0C543CD6578E8884CE /* Hairline.swift */; };
 		63456DA6FB3F7E7E76E5AC94 /* CogwearApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09336840568AA2232CB3E26 /* CogwearApp.swift */; };
+		6718560DE4EC8C7566A0AC53 /* SampleGarments in Resources */ = {isa = PBXBuildFile; fileRef = A3735F3854C6253C8CCED8C4 /* SampleGarments */; };
 		69672E2C28EAEA2E6E46B107 /* BackgroundRemover.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0501CA89153298056B7220A /* BackgroundRemover.swift */; };
 		6B0B3D34101BC311506EC0D3 /* GarmentAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37203C4E851C0AA371FD1A1A /* GarmentAnalyzer.swift */; };
 		77165ADDE960BADC6E818758 /* GarmentRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */; };
@@ -36,16 +43,21 @@
 		7A7ADF293FC548C1B9AECBAA /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */; };
 		7E24788B49F6CE32162735CC /* ColourDescriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 408E791D890FA2395B249F21 /* ColourDescriptionTests.swift */; };
 		7EB80E88C028D6BE600CC030 /* ColourDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66DAA4D0B2EF1DAFF679A6A /* ColourDescription.swift */; };
+		8DC617EE004A7A69EF9A5D88 /* CG-01.png in Resources */ = {isa = PBXBuildFile; fileRef = A5D4CB11D2098F43BF8AA724 /* CG-01.png */; };
 		8EDEC62395B830D28A127A7C /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B57456739A45E11686C2FAB4 /* CameraPicker.swift */; };
 		928B9E909F910EC21300728B /* WearEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7735725ACB60E72DDAF5B046 /* WearEntry.swift */; };
+		A11DCEEA96676F1FA365B8F5 /* HD-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 8F60A6286802E25D3BB55317 /* HD-01.png */; };
 		AC9D0F8F775553478C0EEB28 /* WearLogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F1036B9904DC5C2303BE23 /* WearLogService.swift */; };
 		AD3CECCCC2ACD241EB084358 /* WearLogServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F427AB46AEC40E79133B06 /* WearLogServiceTests.swift */; };
 		BBCB6A1E8F5D247E7CE16695 /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = FB895147980135EB3C6BC672 /* Fonts */; };
 		C13835F0B619E057A708F20F /* ImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D810C62FA9A2B94BF0CBA2 /* ImageStore.swift */; };
+		CCCBA722DADD8F527736F6DD /* KN-02.png in Resources */ = {isa = PBXBuildFile; fileRef = C55BF1FB8A7A0AEF5DAFCFE0 /* KN-02.png */; };
+		CF857BF6E20FFF66951986FD /* TS-02.png in Resources */ = {isa = PBXBuildFile; fileRef = 4CB4ABA1B096DFB434A2F06D /* TS-02.png */; };
 		D5C5974B4476B00E3D9E17FF /* AddPieceFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B6DB329E5D30FBB7C0E731 /* AddPieceFlowView.swift */; };
 		DAB77598741DB515CA479268 /* DayKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0A998A3BD770C0E4896A8B /* DayKeyTests.swift */; };
 		E658E45BFFAC14776DECBA2A /* CogColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7787F6C08BA8272B0989006 /* CogColor.swift */; };
 		E6DB0C3B2019926B736134CE /* SpinEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628DC1B2DE5FBAAE37AB3E29 /* SpinEngine.swift */; };
+		E793345056DDFF4AC8AB52DF /* KN-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 8208C4155A7F610BC99B041B /* KN-01.png */; };
 		FDDD1CE781F9062B5407651F /* GarmentImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */; };
 /* End PBXBuildFile section */
 
@@ -63,10 +75,13 @@
 		07F1036B9904DC5C2303BE23 /* WearLogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearLogService.swift; sourceTree = "<group>"; };
 		0BE501F01315830404731EBB /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		13ED7C6E8669416EC9A84E82 /* SpinSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinSession.swift; sourceTree = "<group>"; };
+		1C2484D150E8F68EDBC6EB69 /* EZ-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "EZ-01.png"; sourceTree = "<group>"; };
 		30A682A0543C8589F366D017 /* ClosetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosetView.swift; sourceTree = "<group>"; };
 		37203C4E851C0AA371FD1A1A /* GarmentAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentAnalyzer.swift; sourceTree = "<group>"; };
 		37F427AB46AEC40E79133B06 /* WearLogServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearLogServiceTests.swift; sourceTree = "<group>"; };
+		38CCAEC246A9349BDD05C6AE /* EZ-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "EZ-02.png"; sourceTree = "<group>"; };
 		408E791D890FA2395B249F21 /* ColourDescriptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColourDescriptionTests.swift; sourceTree = "<group>"; };
+		4CB4ABA1B096DFB434A2F06D /* TS-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "TS-02.png"; sourceTree = "<group>"; };
 		501F2404DDD19A79B48FE2AB /* GearWheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GearWheelView.swift; sourceTree = "<group>"; };
 		58CFF8A8B3A1855A22590BB3 /* CodeAllocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeAllocator.swift; sourceTree = "<group>"; };
 		59D71615DFFE28D981770D61 /* CogwearTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CogwearTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -78,9 +93,15 @@
 		7735725ACB60E72DDAF5B046 /* WearEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearEntry.swift; sourceTree = "<group>"; };
 		7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentRenderer.swift; sourceTree = "<group>"; };
 		7CBB8039C61F1CDB66464407 /* PieceKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceKind.swift; sourceTree = "<group>"; };
+		8208C4155A7F610BC99B041B /* KN-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "KN-01.png"; sourceTree = "<group>"; };
+		8B9ED9BC3622493CD4CE3BFD /* DN-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "DN-01.png"; sourceTree = "<group>"; };
+		8F60A6286802E25D3BB55317 /* HD-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "HD-01.png"; sourceTree = "<group>"; };
+		942D5E3504A1DB61BDCB79A7 /* KN-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "KN-03.png"; sourceTree = "<group>"; };
 		9B86BC0C543CD6578E8884CE /* Hairline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hairline.swift; sourceTree = "<group>"; };
 		9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataSeeder.swift; sourceTree = "<group>"; };
 		A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeDetector.swift; sourceTree = "<group>"; };
+		A3735F3854C6253C8CCED8C4 /* SampleGarments */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SampleGarments; path = Cogwear/Resources/SampleGarments; sourceTree = SOURCE_ROOT; };
+		A5D4CB11D2098F43BF8AA724 /* CG-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "CG-01.png"; sourceTree = "<group>"; };
 		A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentButtons.swift; sourceTree = "<group>"; };
 		ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		AEBA4944DA1214C3302291CD /* Outfit3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit3DView.swift; sourceTree = "<group>"; };
@@ -92,6 +113,7 @@
 		BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentImageView.swift; sourceTree = "<group>"; };
 		C1C66198298D993580390B4D /* Cogwear.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Cogwear.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C4B6DB329E5D30FBB7C0E731 /* AddPieceFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPieceFlowView.swift; sourceTree = "<group>"; };
+		C55BF1FB8A7A0AEF5DAFCFE0 /* KN-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "KN-02.png"; sourceTree = "<group>"; };
 		C68DDE3C8038568BFABEFEE1 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		CA0A998A3BD770C0E4896A8B /* DayKeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayKeyTests.swift; sourceTree = "<group>"; };
 		CA404BCE38E75BEE33912A14 /* DayKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayKey.swift; sourceTree = "<group>"; };
@@ -101,8 +123,10 @@
 		D8D9089FD20E426A7E596CC4 /* ReviewPieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPieceView.swift; sourceTree = "<group>"; };
 		D9BA0581144CDE04F0B24CC2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E66DAA4D0B2EF1DAFF679A6A /* ColourDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColourDescription.swift; sourceTree = "<group>"; };
+		F509A7CB1EC6B06302A29CE4 /* PO-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "PO-01.png"; sourceTree = "<group>"; };
 		F5D810C62FA9A2B94BF0CBA2 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
 		FB895147980135EB3C6BC672 /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fonts; sourceTree = SOURCE_ROOT; };
+		FFBB37BA567F60FDE4439B87 /* OS-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "OS-01.png"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -213,6 +237,15 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		691B9B9F57DC3EE82E5DD67F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A3735F3854C6253C8CCED8C4 /* SampleGarments */,
+				B8AACC09C83B8A371EDF5601 /* SampleGarments */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		6BFA8DC3A0EC8BF5E7695D6E /* Outfit3D */ = {
 			isa = PBXGroup;
 			children = (
@@ -247,6 +280,24 @@
 			path = State;
 			sourceTree = "<group>";
 		};
+		B8AACC09C83B8A371EDF5601 /* SampleGarments */ = {
+			isa = PBXGroup;
+			children = (
+				A5D4CB11D2098F43BF8AA724 /* CG-01.png */,
+				8B9ED9BC3622493CD4CE3BFD /* DN-01.png */,
+				1C2484D150E8F68EDBC6EB69 /* EZ-01.png */,
+				38CCAEC246A9349BDD05C6AE /* EZ-02.png */,
+				8F60A6286802E25D3BB55317 /* HD-01.png */,
+				8208C4155A7F610BC99B041B /* KN-01.png */,
+				C55BF1FB8A7A0AEF5DAFCFE0 /* KN-02.png */,
+				942D5E3504A1DB61BDCB79A7 /* KN-03.png */,
+				FFBB37BA567F60FDE4439B87 /* OS-01.png */,
+				F509A7CB1EC6B06302A29CE4 /* PO-01.png */,
+				4CB4ABA1B096DFB434A2F06D /* TS-02.png */,
+			);
+			path = SampleGarments;
+			sourceTree = "<group>";
+		};
 		BC6087CA5022A7EE93BC2AFB /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -276,6 +327,7 @@
 				DDB6BF2B70BB31AAC99349A9 /* Components */,
 				2224FC105B034D85B8E38606 /* Features */,
 				66817F5989F5A12A4D2E1269 /* Models */,
+				691B9B9F57DC3EE82E5DD67F /* Resources */,
 				09A5BE64F6C1D373602A22C8 /* Services */,
 				B371B13C08101B771F1DB7EF /* State */,
 				0B9C31C85F870373365E8B7D /* Theme */,
@@ -362,7 +414,19 @@
 			buildActionMask = 2147483647;
 			files = (
 				49871E6ADBE8464C9EAEF344 /* Assets.xcassets in Resources */,
+				8DC617EE004A7A69EF9A5D88 /* CG-01.png in Resources */,
+				531CFAD4921007972585168D /* DN-01.png in Resources */,
+				2D93F07C601E1DC4F4AEE783 /* EZ-01.png in Resources */,
+				06404A3C5DDCD47703E50AE6 /* EZ-02.png in Resources */,
 				BBCB6A1E8F5D247E7CE16695 /* Fonts in Resources */,
+				A11DCEEA96676F1FA365B8F5 /* HD-01.png in Resources */,
+				E793345056DDFF4AC8AB52DF /* KN-01.png in Resources */,
+				CCCBA722DADD8F527736F6DD /* KN-02.png in Resources */,
+				433861F462043CDF793F81FB /* KN-03.png in Resources */,
+				520933BF6C0348C492773495 /* OS-01.png in Resources */,
+				0C86E2092C513F3343B1F1D0 /* PO-01.png in Resources */,
+				6718560DE4EC8C7566A0AC53 /* SampleGarments in Resources */,
+				CF857BF6E20FFF66951986FD /* TS-02.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
