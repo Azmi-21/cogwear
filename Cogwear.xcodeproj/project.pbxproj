@@ -1,0 +1,675 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03EDA6AA9BE71844DA27C698 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68DDE3C8038568BFABEFEE1 /* MapView.swift */; };
+		061591472725D17A98E7672D /* SpinSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13ED7C6E8669416EC9A84E82 /* SpinSession.swift */; };
+		062445F91B840CDCC43AE2A9 /* SampleDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */; };
+		0E495A0535133AAEDCB92290 /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA404BCE38E75BEE33912A14 /* DayKey.swift */; };
+		11696EFAF4B36E6783655EAD /* SpinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B10B5AD2B391D2522AD697 /* SpinView.swift */; };
+		15F880D9132241A6C70B9557 /* SpinEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63323D9E58F055565662E5B3 /* SpinEngineTests.swift */; };
+		1939E34AF7152147A4C43D50 /* CodeAllocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CFF8A8B3A1855A22590BB3 /* CodeAllocator.swift */; };
+		2E4C6D208D89E7BC80C03B35 /* PieceKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBB8039C61F1CDB66464407 /* PieceKind.swift */; };
+		314AB8207EC4FFB80129B168 /* Outfit3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBA4944DA1214C3302291CD /* Outfit3DView.swift */; };
+		34FD540033519EEE963559FF /* GearWheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501F2404DDD19A79B48FE2AB /* GearWheelView.swift */; };
+		3AF1BAB0D45C010C25789D2B /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613274738ED5FBB12FB660F1 /* Piece.swift */; };
+		3C975F9225E1E8A04ACDD7FD /* ShakeDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */; };
+		43C4E6AF049BEB8988910DF8 /* EditPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABFC8A33804FD152308269E /* EditPieceView.swift */; };
+		441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE501F01315830404731EBB /* LogView.swift */; };
+		4707CAE5ED4020AD48C3B96D /* FeedbackPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80A1311A70EBBC41FD25D61 /* FeedbackPreferences.swift */; };
+		4853D1DEC2182EA603D28A3B /* ReviewPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D9089FD20E426A7E596CC4 /* ReviewPieceView.swift */; };
+		49871E6ADBE8464C9EAEF344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE5A6280953167C6CCBF8034 /* Assets.xcassets */; };
+		516DA4D1B8E5EBC049311409 /* FontRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D646A0C62F7354F9DA55DD5 /* FontRegistration.swift */; };
+		54019C1A2BD74FF19F8CCF23 /* ClosetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A682A0543C8589F366D017 /* ClosetView.swift */; };
+		578C0192FF94CACA328D542E /* Hairline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B86BC0C543CD6578E8884CE /* Hairline.swift */; };
+		63456DA6FB3F7E7E76E5AC94 /* CogwearApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09336840568AA2232CB3E26 /* CogwearApp.swift */; };
+		69672E2C28EAEA2E6E46B107 /* BackgroundRemover.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0501CA89153298056B7220A /* BackgroundRemover.swift */; };
+		6B0B3D34101BC311506EC0D3 /* GarmentAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37203C4E851C0AA371FD1A1A /* GarmentAnalyzer.swift */; };
+		77165ADDE960BADC6E818758 /* GarmentRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */; };
+		78F526193E8467FF57F6805E /* FeedbackBus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D9543797AEC7DCAB540E27 /* FeedbackBus.swift */; };
+		7A7ADF293FC548C1B9AECBAA /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */; };
+		7E24788B49F6CE32162735CC /* ColourDescriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 408E791D890FA2395B249F21 /* ColourDescriptionTests.swift */; };
+		7EB80E88C028D6BE600CC030 /* ColourDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66DAA4D0B2EF1DAFF679A6A /* ColourDescription.swift */; };
+		8EDEC62395B830D28A127A7C /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B57456739A45E11686C2FAB4 /* CameraPicker.swift */; };
+		928B9E909F910EC21300728B /* WearEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7735725ACB60E72DDAF5B046 /* WearEntry.swift */; };
+		AC9D0F8F775553478C0EEB28 /* WearLogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F1036B9904DC5C2303BE23 /* WearLogService.swift */; };
+		AD3CECCCC2ACD241EB084358 /* WearLogServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F427AB46AEC40E79133B06 /* WearLogServiceTests.swift */; };
+		BBCB6A1E8F5D247E7CE16695 /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = FB895147980135EB3C6BC672 /* Fonts */; };
+		C13835F0B619E057A708F20F /* ImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D810C62FA9A2B94BF0CBA2 /* ImageStore.swift */; };
+		D5C5974B4476B00E3D9E17FF /* AddPieceFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B6DB329E5D30FBB7C0E731 /* AddPieceFlowView.swift */; };
+		DAB77598741DB515CA479268 /* DayKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0A998A3BD770C0E4896A8B /* DayKeyTests.swift */; };
+		E658E45BFFAC14776DECBA2A /* CogColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7787F6C08BA8272B0989006 /* CogColor.swift */; };
+		E6DB0C3B2019926B736134CE /* SpinEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628DC1B2DE5FBAAE37AB3E29 /* SpinEngine.swift */; };
+		FDDD1CE781F9062B5407651F /* GarmentImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CBB4A2613E83780A87725D63 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA04575E2DA8D676988E5BA1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 358D3726071B7703C271FF55;
+			remoteInfo = Cogwear;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		07F1036B9904DC5C2303BE23 /* WearLogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearLogService.swift; sourceTree = "<group>"; };
+		0BE501F01315830404731EBB /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
+		13ED7C6E8669416EC9A84E82 /* SpinSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinSession.swift; sourceTree = "<group>"; };
+		30A682A0543C8589F366D017 /* ClosetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosetView.swift; sourceTree = "<group>"; };
+		37203C4E851C0AA371FD1A1A /* GarmentAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentAnalyzer.swift; sourceTree = "<group>"; };
+		37F427AB46AEC40E79133B06 /* WearLogServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearLogServiceTests.swift; sourceTree = "<group>"; };
+		408E791D890FA2395B249F21 /* ColourDescriptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColourDescriptionTests.swift; sourceTree = "<group>"; };
+		501F2404DDD19A79B48FE2AB /* GearWheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GearWheelView.swift; sourceTree = "<group>"; };
+		58CFF8A8B3A1855A22590BB3 /* CodeAllocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeAllocator.swift; sourceTree = "<group>"; };
+		59D71615DFFE28D981770D61 /* CogwearTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CogwearTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		613274738ED5FBB12FB660F1 /* Piece.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Piece.swift; sourceTree = "<group>"; };
+		628DC1B2DE5FBAAE37AB3E29 /* SpinEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinEngine.swift; sourceTree = "<group>"; };
+		63323D9E58F055565662E5B3 /* SpinEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinEngineTests.swift; sourceTree = "<group>"; };
+		6D646A0C62F7354F9DA55DD5 /* FontRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontRegistration.swift; sourceTree = "<group>"; };
+		74B10B5AD2B391D2522AD697 /* SpinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinView.swift; sourceTree = "<group>"; };
+		7735725ACB60E72DDAF5B046 /* WearEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearEntry.swift; sourceTree = "<group>"; };
+		7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentRenderer.swift; sourceTree = "<group>"; };
+		7CBB8039C61F1CDB66464407 /* PieceKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceKind.swift; sourceTree = "<group>"; };
+		9B86BC0C543CD6578E8884CE /* Hairline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hairline.swift; sourceTree = "<group>"; };
+		9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataSeeder.swift; sourceTree = "<group>"; };
+		A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeDetector.swift; sourceTree = "<group>"; };
+		ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		AEBA4944DA1214C3302291CD /* Outfit3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit3DView.swift; sourceTree = "<group>"; };
+		B09336840568AA2232CB3E26 /* CogwearApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CogwearApp.swift; sourceTree = "<group>"; };
+		B57456739A45E11686C2FAB4 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		B80A1311A70EBBC41FD25D61 /* FeedbackPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackPreferences.swift; sourceTree = "<group>"; };
+		B8D9543797AEC7DCAB540E27 /* FeedbackBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackBus.swift; sourceTree = "<group>"; };
+		BABFC8A33804FD152308269E /* EditPieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPieceView.swift; sourceTree = "<group>"; };
+		BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentImageView.swift; sourceTree = "<group>"; };
+		C1C66198298D993580390B4D /* Cogwear.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Cogwear.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4B6DB329E5D30FBB7C0E731 /* AddPieceFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPieceFlowView.swift; sourceTree = "<group>"; };
+		C68DDE3C8038568BFABEFEE1 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
+		CA0A998A3BD770C0E4896A8B /* DayKeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayKeyTests.swift; sourceTree = "<group>"; };
+		CA404BCE38E75BEE33912A14 /* DayKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayKey.swift; sourceTree = "<group>"; };
+		CE5A6280953167C6CCBF8034 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D0501CA89153298056B7220A /* BackgroundRemover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRemover.swift; sourceTree = "<group>"; };
+		D7787F6C08BA8272B0989006 /* CogColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CogColor.swift; sourceTree = "<group>"; };
+		D8D9089FD20E426A7E596CC4 /* ReviewPieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPieceView.swift; sourceTree = "<group>"; };
+		D9BA0581144CDE04F0B24CC2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E66DAA4D0B2EF1DAFF679A6A /* ColourDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColourDescription.swift; sourceTree = "<group>"; };
+		F5D810C62FA9A2B94BF0CBA2 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
+		FB895147980135EB3C6BC672 /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fonts; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		09A5BE64F6C1D373602A22C8 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D0501CA89153298056B7220A /* BackgroundRemover.swift */,
+				58CFF8A8B3A1855A22590BB3 /* CodeAllocator.swift */,
+				E66DAA4D0B2EF1DAFF679A6A /* ColourDescription.swift */,
+				CA404BCE38E75BEE33912A14 /* DayKey.swift */,
+				B8D9543797AEC7DCAB540E27 /* FeedbackBus.swift */,
+				37203C4E851C0AA371FD1A1A /* GarmentAnalyzer.swift */,
+				7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */,
+				F5D810C62FA9A2B94BF0CBA2 /* ImageStore.swift */,
+				9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */,
+				628DC1B2DE5FBAAE37AB3E29 /* SpinEngine.swift */,
+				07F1036B9904DC5C2303BE23 /* WearLogService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		0B9C31C85F870373365E8B7D /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				D7787F6C08BA8272B0989006 /* CogColor.swift */,
+				6D646A0C62F7354F9DA55DD5 /* FontRegistration.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		1AB74184148A9004523DF6C7 = {
+			isa = PBXGroup;
+			children = (
+				FB895147980135EB3C6BC672 /* Fonts */,
+				FBFD434EC46541056980B8D8 /* Cogwear */,
+				4DE77E71C2DF51AC8D86552C /* CogwearTests */,
+				9288C790A3F94897E0564594 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2224FC105B034D85B8E38606 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				4B023C3534E7181D9F09FC84 /* AddPiece */,
+				5E3F22B20F7ECF46D1AB6D74 /* Closet */,
+				7C646BA9AF40F19CB211C057 /* Log */,
+				5E9753E7A0AF9DDF925ED338 /* Map */,
+				6BFA8DC3A0EC8BF5E7695D6E /* Outfit3D */,
+				60C54E4587B7D70286715EB3 /* Spin */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		4B023C3534E7181D9F09FC84 /* AddPiece */ = {
+			isa = PBXGroup;
+			children = (
+				C4B6DB329E5D30FBB7C0E731 /* AddPieceFlowView.swift */,
+				B57456739A45E11686C2FAB4 /* CameraPicker.swift */,
+				D8D9089FD20E426A7E596CC4 /* ReviewPieceView.swift */,
+			);
+			path = AddPiece;
+			sourceTree = "<group>";
+		};
+		4DE77E71C2DF51AC8D86552C /* CogwearTests */ = {
+			isa = PBXGroup;
+			children = (
+				408E791D890FA2395B249F21 /* ColourDescriptionTests.swift */,
+				CA0A998A3BD770C0E4896A8B /* DayKeyTests.swift */,
+				63323D9E58F055565662E5B3 /* SpinEngineTests.swift */,
+				37F427AB46AEC40E79133B06 /* WearLogServiceTests.swift */,
+			);
+			path = CogwearTests;
+			sourceTree = "<group>";
+		};
+		5E3F22B20F7ECF46D1AB6D74 /* Closet */ = {
+			isa = PBXGroup;
+			children = (
+				30A682A0543C8589F366D017 /* ClosetView.swift */,
+				BABFC8A33804FD152308269E /* EditPieceView.swift */,
+			);
+			path = Closet;
+			sourceTree = "<group>";
+		};
+		5E9753E7A0AF9DDF925ED338 /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				C68DDE3C8038568BFABEFEE1 /* MapView.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
+		60C54E4587B7D70286715EB3 /* Spin */ = {
+			isa = PBXGroup;
+			children = (
+				501F2404DDD19A79B48FE2AB /* GearWheelView.swift */,
+				74B10B5AD2B391D2522AD697 /* SpinView.swift */,
+			);
+			path = Spin;
+			sourceTree = "<group>";
+		};
+		66817F5989F5A12A4D2E1269 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				613274738ED5FBB12FB660F1 /* Piece.swift */,
+				7CBB8039C61F1CDB66464407 /* PieceKind.swift */,
+				7735725ACB60E72DDAF5B046 /* WearEntry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6BFA8DC3A0EC8BF5E7695D6E /* Outfit3D */ = {
+			isa = PBXGroup;
+			children = (
+				AEBA4944DA1214C3302291CD /* Outfit3DView.swift */,
+			);
+			path = Outfit3D;
+			sourceTree = "<group>";
+		};
+		7C646BA9AF40F19CB211C057 /* Log */ = {
+			isa = PBXGroup;
+			children = (
+				0BE501F01315830404731EBB /* LogView.swift */,
+			);
+			path = Log;
+			sourceTree = "<group>";
+		};
+		9288C790A3F94897E0564594 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C1C66198298D993580390B4D /* Cogwear.app */,
+				59D71615DFFE28D981770D61 /* CogwearTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B371B13C08101B771F1DB7EF /* State */ = {
+			isa = PBXGroup;
+			children = (
+				B80A1311A70EBBC41FD25D61 /* FeedbackPreferences.swift */,
+				13ED7C6E8669416EC9A84E82 /* SpinSession.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		BC6087CA5022A7EE93BC2AFB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B09336840568AA2232CB3E26 /* CogwearApp.swift */,
+				ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DDB6BF2B70BB31AAC99349A9 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */,
+				9B86BC0C543CD6578E8884CE /* Hairline.swift */,
+				A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		FBFD434EC46541056980B8D8 /* Cogwear */ = {
+			isa = PBXGroup;
+			children = (
+				CE5A6280953167C6CCBF8034 /* Assets.xcassets */,
+				D9BA0581144CDE04F0B24CC2 /* Info.plist */,
+				BC6087CA5022A7EE93BC2AFB /* App */,
+				DDB6BF2B70BB31AAC99349A9 /* Components */,
+				2224FC105B034D85B8E38606 /* Features */,
+				66817F5989F5A12A4D2E1269 /* Models */,
+				09A5BE64F6C1D373602A22C8 /* Services */,
+				B371B13C08101B771F1DB7EF /* State */,
+				0B9C31C85F870373365E8B7D /* Theme */,
+			);
+			path = Cogwear;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E5386E7E0300EBC73B26E76 /* CogwearTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 886B4E4AC25AFB611F04FE62 /* Build configuration list for PBXNativeTarget "CogwearTests" */;
+			buildPhases = (
+				95BF32EB8C3861D8EEE231FA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F25168579D5EBD8CB607C524 /* PBXTargetDependency */,
+			);
+			name = CogwearTests;
+			packageProductDependencies = (
+			);
+			productName = CogwearTests;
+			productReference = 59D71615DFFE28D981770D61 /* CogwearTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		358D3726071B7703C271FF55 /* Cogwear */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0355BA3536D3053FB8E6FF82 /* Build configuration list for PBXNativeTarget "Cogwear" */;
+			buildPhases = (
+				35522851AFBA7450EC749FF5 /* Sources */,
+				DF3709CCF153C4290525B3AE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Cogwear;
+			packageProductDependencies = (
+			);
+			productName = Cogwear;
+			productReference = C1C66198298D993580390B4D /* Cogwear.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FA04575E2DA8D676988E5BA1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					358D3726071B7703C271FF55 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 1650AC7C5BFCAA7578123442 /* Build configuration list for PBXProject "Cogwear" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1AB74184148A9004523DF6C7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9288C790A3F94897E0564594 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				358D3726071B7703C271FF55 /* Cogwear */,
+				0E5386E7E0300EBC73B26E76 /* CogwearTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DF3709CCF153C4290525B3AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				49871E6ADBE8464C9EAEF344 /* Assets.xcassets in Resources */,
+				BBCB6A1E8F5D247E7CE16695 /* Fonts in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		35522851AFBA7450EC749FF5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5C5974B4476B00E3D9E17FF /* AddPieceFlowView.swift in Sources */,
+				69672E2C28EAEA2E6E46B107 /* BackgroundRemover.swift in Sources */,
+				8EDEC62395B830D28A127A7C /* CameraPicker.swift in Sources */,
+				54019C1A2BD74FF19F8CCF23 /* ClosetView.swift in Sources */,
+				1939E34AF7152147A4C43D50 /* CodeAllocator.swift in Sources */,
+				E658E45BFFAC14776DECBA2A /* CogColor.swift in Sources */,
+				63456DA6FB3F7E7E76E5AC94 /* CogwearApp.swift in Sources */,
+				7EB80E88C028D6BE600CC030 /* ColourDescription.swift in Sources */,
+				0E495A0535133AAEDCB92290 /* DayKey.swift in Sources */,
+				43C4E6AF049BEB8988910DF8 /* EditPieceView.swift in Sources */,
+				78F526193E8467FF57F6805E /* FeedbackBus.swift in Sources */,
+				4707CAE5ED4020AD48C3B96D /* FeedbackPreferences.swift in Sources */,
+				516DA4D1B8E5EBC049311409 /* FontRegistration.swift in Sources */,
+				6B0B3D34101BC311506EC0D3 /* GarmentAnalyzer.swift in Sources */,
+				FDDD1CE781F9062B5407651F /* GarmentImageView.swift in Sources */,
+				77165ADDE960BADC6E818758 /* GarmentRenderer.swift in Sources */,
+				34FD540033519EEE963559FF /* GearWheelView.swift in Sources */,
+				578C0192FF94CACA328D542E /* Hairline.swift in Sources */,
+				C13835F0B619E057A708F20F /* ImageStore.swift in Sources */,
+				441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */,
+				03EDA6AA9BE71844DA27C698 /* MapView.swift in Sources */,
+				314AB8207EC4FFB80129B168 /* Outfit3DView.swift in Sources */,
+				3AF1BAB0D45C010C25789D2B /* Piece.swift in Sources */,
+				2E4C6D208D89E7BC80C03B35 /* PieceKind.swift in Sources */,
+				4853D1DEC2182EA603D28A3B /* ReviewPieceView.swift in Sources */,
+				7A7ADF293FC548C1B9AECBAA /* RootTabView.swift in Sources */,
+				062445F91B840CDCC43AE2A9 /* SampleDataSeeder.swift in Sources */,
+				3C975F9225E1E8A04ACDD7FD /* ShakeDetector.swift in Sources */,
+				E6DB0C3B2019926B736134CE /* SpinEngine.swift in Sources */,
+				061591472725D17A98E7672D /* SpinSession.swift in Sources */,
+				11696EFAF4B36E6783655EAD /* SpinView.swift in Sources */,
+				928B9E909F910EC21300728B /* WearEntry.swift in Sources */,
+				AC9D0F8F775553478C0EEB28 /* WearLogService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95BF32EB8C3861D8EEE231FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E24788B49F6CE32162735CC /* ColourDescriptionTests.swift in Sources */,
+				DAB77598741DB515CA479268 /* DayKeyTests.swift in Sources */,
+				15F880D9132241A6C70B9557 /* SpinEngineTests.swift in Sources */,
+				AD3CECCCC2ACD241EB084358 /* WearLogServiceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F25168579D5EBD8CB607C524 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 358D3726071B7703C271FF55 /* Cogwear */;
+			targetProxy = CBB4A2613E83780A87725D63 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3397E0CF5B834842804C6AE1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Cogwear/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app;
+				PRODUCT_NAME = Cogwear;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3616F0F4B6854BE32D0702BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cogwear.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cogwear";
+			};
+			name = Debug;
+		};
+		3871507F0385D303E039CADC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Cogwear/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app;
+				PRODUCT_NAME = Cogwear;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C0960E3ED98AE1180A758CE1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cogwear.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cogwear";
+			};
+			name = Release;
+		};
+		F163F4C70A1EFF7D9ABDC3B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BASE_SDK = iphoneos;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F786F56E25067CC505F35C00 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BASE_SDK = iphoneos;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0355BA3536D3053FB8E6FF82 /* Build configuration list for PBXNativeTarget "Cogwear" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3397E0CF5B834842804C6AE1 /* Debug */,
+				3871507F0385D303E039CADC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1650AC7C5BFCAA7578123442 /* Build configuration list for PBXProject "Cogwear" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F163F4C70A1EFF7D9ABDC3B3 /* Debug */,
+				F786F56E25067CC505F35C00 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		886B4E4AC25AFB611F04FE62 /* Build configuration list for PBXNativeTarget "CogwearTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3616F0F4B6854BE32D0702BA /* Debug */,
+				C0960E3ED98AE1180A758CE1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FA04575E2DA8D676988E5BA1 /* Project object */;
+}
