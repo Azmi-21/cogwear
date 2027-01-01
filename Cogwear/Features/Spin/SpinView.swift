@@ -248,7 +248,7 @@ struct SpinView: View {
                 piece?.isDirty.toggle()
                 try? modelContext.save()
             }
-            .buttonStyle(OutlinedInkButtonStyle(active: dirty))
+            .buttonStyle(OutlinedInkButtonStyle(active: dirty, signalWhenActive: true))
             .disabled(piece == nil || isBusy)
             .fixedSize()
             .accessibilityLabel(dirty ? "\(kind.sectionTitle) dirty" : "Mark \(kind.sectionTitle) dirty")

@@ -17,18 +17,24 @@ struct FilledInkButtonStyle: ButtonStyle {
 
 struct OutlinedInkButtonStyle: ButtonStyle {
     var active = false
+    var signalWhenActive = false
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        let stroke = (active && signalWhenActive) ? CogColor.signal : CogColor.ink
+        let fill = active
+            ? (signalWhenActive ? CogColor.signal.opacity(0.08) : CogColor.ink.opacity(0.06))
+            : Color.clear
+        let text = (active && signalWhenActive) ? CogColor.signal : CogColor.ink.opacity(isEnabled ? 1 : 0.35)
+        return configuration.label
             .font(CogFont.label(9))
             .tracking(1.0)
             .textCase(.uppercase)
-            .foregroundStyle(active ? CogColor.signal : CogColor.ink.opacity(isEnabled ? 1 : 0.35))
+            .foregroundStyle(text)
             .padding(.horizontal, 8)
             .frame(height: 32)
-            .background(active ? CogColor.signal.opacity(0.08) : Color.clear)
-            .overlay(Rectangle().stroke(active ? CogColor.signal : CogColor.ink, lineWidth: 1.5))
+            .background(fill)
+            .overlay(Rectangle().stroke(stroke, lineWidth: 1.5))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
