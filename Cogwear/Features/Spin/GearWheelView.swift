@@ -36,7 +36,7 @@ struct GearWheelView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let pitch = min(geo.size.width * 0.58, geo.size.height * 0.48)
+            let pitch = min(geo.size.width * 0.72, max(geo.size.height * 0.85, 180))
             let toothN = max(pieces.count, 7)
             let radius = CGFloat(toothN) * pitch / (2 * .pi)
             let center = wheelCenter(in: geo.size, radius: radius)
@@ -70,10 +70,6 @@ struct GearWheelView: View {
                         let delta = normalizedDelta(angleFor(index: index) + angle + dragAngle)
                         if abs(delta) < 1.55 {
                             garment(piece: piece, delta: delta, radius: radius, pitch: pitch, center: center)
-                                .onTapGesture {
-                                    guard !isSpinning else { return }
-                                    select(index: index, animated: true)
-                                }
                         }
                     }
                 }
@@ -86,10 +82,11 @@ struct GearWheelView: View {
                         x: geo.size.width / 2 + (kind == .top ? -0.44 : 0.44) * pitch,
                         y: stageY(in: geo.size)
                     )
+                    .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
-            .gesture(dragGesture(radius: radius))
+            .gesture(dragGesture(radius: radius, center: center))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(kind == .top ? "Tops wheel" : "Bottoms wheel")
             .accessibilityValue(selectedPiece?.accessibilityLabel ?? "Empty")
@@ -102,6 +99,7 @@ struct GearWheelView: View {
                 select(index: next, animated: !reduceMotion)
             }
         }
+        .clipped()
         .onAppear { syncAngleToSelection(animated: false) }
         .onChange(of: selectedID) { _, _ in
             if !isSpinning { syncAngleToSelection(animated: !reduceMotion) }
@@ -148,8 +146,9 @@ struct GearWheelView: View {
         .accessibilityLabel(kind == .top ? "Add a top" : "Add a bottom")
     }
 
+    /// Each wheel lives in its own half of the stage, so hits don't steal from the other wheel.
     private func stageY(in size: CGSize) -> CGFloat {
-        kind == .top ? size.height * 0.46 : size.height * 0.54
+        kind == .top ? size.height * 0.90 : size.height * 0.10
     }
 
     private func garment(piece: WheelPiece, delta: Double, radius: CGFloat, pitch: CGFloat, center: CGPoint) -> some View {
@@ -201,8 +200,8 @@ struct GearWheelView: View {
                         .opacity(max(0.35, 1 - t))
                 )
                 .position(x: tagX, y: tagY)
-                .allowsHitTesting(false)
         }
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 
@@ -267,7 +266,6 @@ struct GearWheelView: View {
         angle = start
         lastTickIndex = Int((start / stepBase).rounded())
 
-        // Keep spinning in the same direction with a couple of full turns, landing on baseTarget.
         var target = baseTarget
         while target > start {
             target -= 2 * Double.pi
@@ -309,10 +307,34 @@ struct GearWheelView: View {
         }
     }
 
-    private func dragGesture(radius: CGFloat) -> some Gesture {
-        DragGesture(minimumDistance: 4)
+    private func indexNear(point: CGPoint, center: CGPoint) -> Int? {
+        guard !pieces.isEmpty else { return nil }
+        let dx = Double(point.x - center.x)
+        let dy = Double(point.y - center.y)
+        guard hypot(dx, dy) > 8 else { return nil }
+        let touchAngle = atan2(dy, dx)
+
+        var bestIndex = 0
+        var bestDelta = Double.greatestFiniteMagnitude
+        for index in pieces.indices {
+            let delta = normalizedDelta(angleFor(index: index) + angle + dragAngle)
+            let pieceAngle = rimAngle(delta: delta)
+            let gap = abs(normalizedDelta(touchAngle - pieceAngle))
+            if gap < bestDelta {
+                bestDelta = gap
+                bestIndex = index
+            }
+        }
+        return bestDelta < 0.65 ? bestIndex : nil
+    }
+
+    private func dragGesture(radius: CGFloat, center: CGPoint) -> some Gesture {
+        DragGesture(minimumDistance: 0)
             .onChanged { value in
                 guard !isSpinning, !pieces.isEmpty else { return }
+                let travel = hypot(value.translation.width, value.translation.height)
+                guard travel > 6 else { return }
+
                 inertiaTask?.cancel()
                 spinTask?.cancel()
 
@@ -335,7 +357,23 @@ struct GearWheelView: View {
                 }
             }
             .onEnded { value in
-                guard !isSpinning, !pieces.isEmpty else { return }
+                guard !isSpinning else { return }
+                if pieces.isEmpty {
+                    let travel = hypot(value.translation.width, value.translation.height)
+                    if travel < 10 { onTapEmpty() }
+                    return
+                }
+
+                let travel = hypot(value.translation.width, value.translation.height)
+                if travel < 10 {
+                    dragAngle = 0
+                    lastDragSample = nil
+                    if let index = indexNear(point: value.location, center: center) {
+                        select(index: index, animated: true)
+                    }
+                    return
+                }
+
                 let predicted = value.predictedEndTranslation.width
                 let flick = Double((predicted - value.translation.width) / max(radius, 1)) * 2.2
                 if abs(flick) > abs(velocity) {
@@ -382,10 +420,17 @@ struct GearWheelView: View {
 
     private func snapToNearest() {
         guard !pieces.isEmpty else { return }
-        let raw = (-angle / stepBase).rounded()
-        let index = Int(raw)
-        let wrapped = ((index % pieces.count) + pieces.count) % pieces.count
-        select(index: wrapped, animated: true)
+        // Map continuous angle onto the actual piece indices (not the padded tooth count).
+        var bestIndex = 0
+        var bestDelta = Double.greatestFiniteMagnitude
+        for index in pieces.indices {
+            let delta = abs(normalizedDelta(angle + angleFor(index: index)))
+            if delta < bestDelta {
+                bestDelta = delta
+                bestIndex = index
+            }
+        }
+        select(index: bestIndex, animated: true)
     }
 }
 

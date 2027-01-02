@@ -39,7 +39,9 @@ struct ClosetView: View {
             .scrollContentBackground(.hidden)
         }
         .background(CogColor.paper)
-        .sheet(isPresented: $showAdd) { AddPieceFlowView() }
+        .sheet(isPresented: $showAdd) {
+            AddPieceFlowView { _ in showAdd = false }
+        }
         .sheet(item: $editing) { piece in EditPieceView(piece: piece) }
         .confirmationDialog(
             "Delete \(confirmDelete?.code ?? "")?",

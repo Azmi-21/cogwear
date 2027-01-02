@@ -28,7 +28,7 @@ xcodebuild -scheme Cogwear -destination 'platform=iOS Simulator,name=iPhone 16' 
 ## Device checks after each step
 
 1. Closet shows sample tops and bottoms. Edit, dirty, archive, laundry done + undo.
-2. Spin wheels, Hold, Dirty, Wear today. Swipe and tap neighbours.
-3. Camera and library import. Background cut-out, type, name, brand, alignment nudge.
-4. Map scroll with pinned headers. Log day chips send pairs to the wheels.
+2. Spin wheels, Hold, Dirty, Wear today. Swipe and tap neighbours on each wheel.
+3. Camera and library import. Background cut-out, type, name, brand; successful add opens Closet.
+4. Wear Map cells select outfits onto the wheels.
 5. Haptics, silent switch, VoiceOver wheel adjustment, Reduce Motion.

@@ -6,56 +6,136 @@ struct ReviewPieceView: View {
     var onSave: (ReviewDraft) -> Void
     var onSkip: () -> Void
 
-    var body: some View {
-        VStack(spacing: 0) {
-            ZStack {
-                CogColor.panel
-                Image(uiImage: draft.cutOut)
-                    .resizable()
-                    .scaledToFit()
-                    .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
-                    .padding(24)
+    @FocusState private var focusedField: Field?
+    private enum Field { case name, brand }
 
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                preview
+                    .frame(maxWidth: .infinity)
+                    .frame(height: focusedField == nil ? 240 : 120)
+                    .animation(.easeOut(duration: 0.2), value: focusedField)
+
+                if draft.usedOriginal {
+                    Text("Cut-out failed. Keeping the full photo — you can still save it.")
+                        .font(CogFont.mono(12))
+                        .foregroundStyle(CogColor.signal)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Type")
+                        .cogLabelStyle(10)
+                        .foregroundStyle(CogColor.secondary)
+                    Picker("Type", selection: $draft.kind) {
+                        ForEach(PieceKind.allCases) { kind in
+                            Text(kind.sectionTitle).tag(kind)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                fieldBlock(title: "Name", placeholder: "e.g. Zip hoodie") {
+                    TextField("Name", text: $draft.name)
+                        .focused($focusedField, equals: .name)
+                        .textInputAutocapitalization(.words)
+                        .submitLabel(.next)
+                        .onSubmit { focusedField = .brand }
+                }
+
+                fieldBlock(title: "Brand", placeholder: "e.g. Uniqlo") {
+                    TextField("Brand", text: $draft.brand)
+                        .focused($focusedField, equals: .brand)
+                        .textInputAutocapitalization(.words)
+                        .submitLabel(.done)
+                        .onSubmit { focusedField = nil }
+                }
+
+                Text("Will save as \(CodeAllocator.nextCode(kind: draft.kind, existingCodes: existingCodes))")
+                    .font(CogFont.mono(12))
+                    .foregroundStyle(CogColor.secondary)
+
+                Color.clear.frame(height: 88)
+            }
+            .padding(16)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .background(CogColor.paper)
+        .safeAreaInset(edge: .bottom) {
+            HStack(spacing: 10) {
+                Button("Skip") {
+                    focusedField = nil
+                    onSkip()
+                }
+                .buttonStyle(PanelButtonStyle())
+                Button("Save") {
+                    focusedField = nil
+                    onSave(draft)
+                }
+                .buttonStyle(SignalButtonStyle())
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(CogColor.paper.opacity(0.96))
+            .overlay(alignment: .top) {
+                Rectangle().fill(CogColor.hairline).frame(height: 1)
+            }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { focusedField = nil }
+                    .font(CogFont.label(12))
+            }
+        }
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                focusedField = .name
+            }
+        }
+    }
+
+    private var preview: some View {
+        ZStack {
+            CogColor.panel
+            Image(uiImage: draft.cutOut)
+                .resizable()
+                .scaledToFit()
+                .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
+                .padding(focusedField == nil ? 20 : 12)
+
+            if focusedField == nil {
                 AlignmentGuideOverlay(
                     centerLineX: $draft.centerLineX,
                     spanWidth: $draft.spanWidth,
                     hemY: $draft.hemY
                 )
             }
-            .frame(height: 320)
-            .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
-
-            Form {
-                if draft.usedOriginal {
-                    Text("Cut-out failed. Keeping the full photo.")
-                        .font(CogFont.mono(12))
-                        .foregroundStyle(CogColor.signal)
-                }
-
-                Picker("Type", selection: $draft.kind) {
-                    ForEach(PieceKind.allCases) { kind in
-                        Text(kind.sectionTitle).tag(kind)
-                    }
-                }
-
-                TextField("Name (optional)", text: $draft.name)
-                TextField("Brand (optional)", text: $draft.brand)
-
-                Text("Suggested \(CodeAllocator.nextCode(kind: draft.kind, existingCodes: existingCodes))")
-                    .font(CogFont.mono(12))
-                    .foregroundStyle(CogColor.secondary)
-            }
-            .scrollContentBackground(.hidden)
-
-            HStack(spacing: 10) {
-                Button("Skip", action: onSkip)
-                    .buttonStyle(PanelButtonStyle())
-                Button("Save") { onSave(draft) }
-                    .buttonStyle(SignalButtonStyle())
-            }
-            .padding(16)
         }
-        .background(CogColor.paper)
+        .overlay(Rectangle().stroke(CogColor.hairline, lineWidth: 1))
+    }
+
+    private func fieldBlock<Content: View>(
+        title: String,
+        placeholder: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .cogLabelStyle(10)
+                .foregroundStyle(CogColor.secondary)
+            content()
+                .font(CogFont.mono(16))
+                .foregroundStyle(CogColor.ink)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(CogColor.panel)
+                .overlay(Rectangle().stroke(CogColor.ink, lineWidth: 1.5))
+                .accessibilityLabel(title)
+                .accessibilityHint(placeholder)
+        }
     }
 }
 
@@ -96,6 +176,5 @@ private struct AlignmentGuideOverlay: View {
                 .accessibilityLabel("Alignment anchor")
                 .accessibilityHint("Drag to nudge centre line and hem")
         }
-        .allowsHitTesting(true)
     }
 }

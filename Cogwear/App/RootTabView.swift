@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum AppSheet: String, Hashable {
-    case log, map, closet
+    case map, closet
 }
 
 struct RootTabView: View {
@@ -10,9 +10,12 @@ struct RootTabView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .bottom) {
-                SpinView(showsChrome: true)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .padding(.bottom, 46)
+                SpinView(
+                    showsChrome: true,
+                    onOpenCloset: { sheet = .closet }
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.bottom, 46)
 
                 if sheet != nil {
                     Color.black.opacity(0.28)
@@ -48,8 +51,6 @@ struct RootTabView: View {
     @ViewBuilder
     private func sheetContent(_ sheet: AppSheet) -> some View {
         switch sheet {
-        case .log:
-            LogView()
         case .map:
             MapView()
         case .closet:
@@ -63,9 +64,6 @@ struct InstrumentTabBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            tabButton("Log", selected: sheet == .log) {
-                sheet = sheet == .log ? nil : .log
-            }
             tabButton("Wear Map", selected: sheet == .map) {
                 sheet = sheet == .map ? nil : .map
             }

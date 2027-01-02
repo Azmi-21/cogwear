@@ -8,6 +8,9 @@ struct AddPieceFlowView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var allPieces: [Piece]
 
+    /// Called after the sheet should close. `didSave` is true when at least one piece was saved.
+    var onFinished: (_ didSave: Bool) -> Void = { _ in }
+
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var queue: [UIImage] = []
     @State private var showCamera = false
@@ -16,6 +19,8 @@ struct AddPieceFlowView: View {
     @State private var isProcessing = false
     @State private var permissionMessage: String?
     @State private var openLibrary = false
+    @State private var savedCount = 0
+    @State private var cutOutError: String?
 
     var body: some View {
         NavigationStack {
@@ -27,6 +32,7 @@ struct AddPieceFlowView: View {
                         existingCodes: allPieces.map(\.code),
                         onSave: { saved in
                             save(saved)
+                            savedCount += 1
                             self.draft = nil
                             advanceQueue()
                         },
@@ -43,7 +49,7 @@ struct AddPieceFlowView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                    Button("Close") { finish(didSave: savedCount > 0) }
                 }
             }
             .photosPicker(
@@ -90,6 +96,7 @@ struct AddPieceFlowView: View {
                 }
             }
         }
+        .interactiveDismissDisabled(isProcessing)
     }
 
     private var intake: some View {
@@ -99,6 +106,14 @@ struct AddPieceFlowView: View {
                 .foregroundStyle(CogColor.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
+
+            if let cutOutError {
+                Text(cutOutError)
+                    .font(CogFont.mono(12))
+                    .foregroundStyle(CogColor.signal)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+            }
 
             Button("Take photo") {
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -121,6 +136,11 @@ struct AddPieceFlowView: View {
         .padding(.top, 40)
     }
 
+    private func finish(didSave: Bool) {
+        dismiss()
+        onFinished(didSave)
+    }
+
     private func loadPickerItems(_ items: [PhotosPickerItem]) async {
         isProcessing = false
         var images: [UIImage] = []
@@ -139,13 +159,21 @@ struct AddPieceFlowView: View {
 
     private func advanceQueue() {
         guard draft == nil else { return }
-        guard !queue.isEmpty else { return }
+        guard !queue.isEmpty else {
+            if savedCount > 0 {
+                finish(didSave: true)
+            }
+            return
+        }
         let next = queue.removeFirst()
         Task { await process(next) }
     }
 
     private func process(_ image: UIImage) async {
-        await MainActor.run { isProcessing = true }
+        await MainActor.run {
+            isProcessing = true
+            cutOutError = nil
+        }
         let original = image.normalizedOrientation()
         var cut = original
         var usedOriginal = false
@@ -154,6 +182,9 @@ struct AddPieceFlowView: View {
         } catch {
             usedOriginal = true
             cut = original
+            await MainActor.run {
+                cutOutError = "Couldn't cut out the background on that photo. You can still save the full image."
+            }
         }
         let analysis = GarmentAnalyzer.analyze(cut)
         let draft = ReviewDraft(
@@ -182,10 +213,11 @@ struct AddPieceFlowView: View {
         try? ImageStore.save(draft.cutOut, fileName: cutName)
         try? ImageStore.save(draft.original, fileName: originalName)
         let brand = draft.brand.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
         let piece = Piece(
             kind: draft.kind,
             code: code,
-            name: draft.name.isEmpty ? code : draft.name,
+            name: name.isEmpty ? code : name,
             brand: brand.isEmpty ? nil : brand,
             cutOutFileName: cutName,
             originalFileName: originalName,
@@ -219,6 +251,7 @@ private extension UIImage {
         guard imageOrientation != .up else { return self }
         let format = UIGraphicsImageRendererFormat()
         format.scale = scale
+        format.opaque = false
         let renderer = UIGraphicsImageRenderer(size: size, format: format)
         return renderer.image { _ in
             draw(in: CGRect(origin: .zero, size: size))

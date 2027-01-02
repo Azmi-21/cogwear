@@ -3,6 +3,7 @@ import SwiftData
 
 struct SpinView: View {
     var showsChrome = true
+    var onOpenCloset: () -> Void = {}
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -74,51 +75,63 @@ struct SpinView: View {
             guard feedback.shakeToSpin, canSpinAny, !isBusy else { return }
             spin()
         }
-        .sheet(isPresented: $showAdd) { AddPieceFlowView() }
+        .sheet(isPresented: $showAdd) {
+            AddPieceFlowView { didSave in
+                showAdd = false
+                if didSave { onOpenCloset() }
+            }
+        }
+        .onChange(of: pieces.map(\.id)) { _, _ in
+            ensureSelection()
+        }
     }
 
     private var wheels: some View {
-        ZStack {
-            GearWheelView(
-                pieces: tops.map(wheelPiece),
-                kind: .top,
-                selectedID: Binding(
-                    get: { session.selectedTopID },
-                    set: { session.selectedTopID = $0 }
-                ),
-                isSpinning: spinningTop,
-                spinTargetID: topSpinTarget,
-                spinDuration: 1.85,
-                reduceMotion: reduceMotion,
-                onToothTick: { FeedbackBus.shared.toothTick() },
-                onLand: {
-                    if let topSpinTarget { session.selectedTopID = topSpinTarget }
-                    spinningTop = false
-                    FeedbackBus.shared.landTap()
-                },
-                onTapEmpty: { showAdd = true }
-            )
+        GeometryReader { geo in
+            VStack(spacing: 0) {
+                GearWheelView(
+                    pieces: tops.map(wheelPiece),
+                    kind: .top,
+                    selectedID: Binding(
+                        get: { session.selectedTopID },
+                        set: { session.selectedTopID = $0 }
+                    ),
+                    isSpinning: spinningTop,
+                    spinTargetID: topSpinTarget,
+                    spinDuration: 1.85,
+                    reduceMotion: reduceMotion,
+                    onToothTick: { FeedbackBus.shared.toothTick() },
+                    onLand: {
+                        if let topSpinTarget { session.selectedTopID = topSpinTarget }
+                        spinningTop = false
+                        FeedbackBus.shared.landTap()
+                    },
+                    onTapEmpty: { showAdd = true }
+                )
+                .frame(width: geo.size.width, height: geo.size.height * 0.5)
 
-            GearWheelView(
-                pieces: bottoms.map(wheelPiece),
-                kind: .bottom,
-                selectedID: Binding(
-                    get: { session.selectedBottomID },
-                    set: { session.selectedBottomID = $0 }
-                ),
-                isSpinning: spinningBottom,
-                spinTargetID: bottomSpinTarget,
-                spinDuration: 2.45,
-                reduceMotion: reduceMotion,
-                onToothTick: { FeedbackBus.shared.toothTick() },
-                onLand: {
-                    if let bottomSpinTarget { session.selectedBottomID = bottomSpinTarget }
-                    spinningBottom = false
-                    FeedbackBus.shared.landTap()
-                    announceResult()
-                },
-                onTapEmpty: { showAdd = true }
-            )
+                GearWheelView(
+                    pieces: bottoms.map(wheelPiece),
+                    kind: .bottom,
+                    selectedID: Binding(
+                        get: { session.selectedBottomID },
+                        set: { session.selectedBottomID = $0 }
+                    ),
+                    isSpinning: spinningBottom,
+                    spinTargetID: bottomSpinTarget,
+                    spinDuration: 2.45,
+                    reduceMotion: reduceMotion,
+                    onToothTick: { FeedbackBus.shared.toothTick() },
+                    onLand: {
+                        if let bottomSpinTarget { session.selectedBottomID = bottomSpinTarget }
+                        spinningBottom = false
+                        FeedbackBus.shared.landTap()
+                        announceResult()
+                    },
+                    onTapEmpty: { showAdd = true }
+                )
+                .frame(width: geo.size.width, height: geo.size.height * 0.5)
+            }
         }
         .clipped()
     }

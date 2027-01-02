@@ -24,7 +24,6 @@
 		4164754500EADAFDF0785A51 /* InstrumentButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */; };
 		433861F462043CDF793F81FB /* KN-03.png in Resources */ = {isa = PBXBuildFile; fileRef = 942D5E3504A1DB61BDCB79A7 /* KN-03.png */; };
 		43C4E6AF049BEB8988910DF8 /* EditPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BABFC8A33804FD152308269E /* EditPieceView.swift */; };
-		441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE501F01315830404731EBB /* LogView.swift */; };
 		4707CAE5ED4020AD48C3B96D /* FeedbackPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B80A1311A70EBBC41FD25D61 /* FeedbackPreferences.swift */; };
 		4853D1DEC2182EA603D28A3B /* ReviewPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8D9089FD20E426A7E596CC4 /* ReviewPieceView.swift */; };
 		49871E6ADBE8464C9EAEF344 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE5A6280953167C6CCBF8034 /* Assets.xcassets */; };
@@ -70,7 +69,6 @@
 
 /* Begin PBXFileReference section */
 		07F1036B9904DC5C2303BE23 /* WearLogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearLogService.swift; sourceTree = "<group>"; };
-		0BE501F01315830404731EBB /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
 		13ED7C6E8669416EC9A84E82 /* SpinSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinSession.swift; sourceTree = "<group>"; };
 		1C2484D150E8F68EDBC6EB69 /* EZ-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "EZ-01.png"; sourceTree = "<group>"; };
 		30A682A0543C8589F366D017 /* ClosetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosetView.swift; sourceTree = "<group>"; };
@@ -105,7 +103,7 @@
 		B8D9543797AEC7DCAB540E27 /* FeedbackBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackBus.swift; sourceTree = "<group>"; };
 		BABFC8A33804FD152308269E /* EditPieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPieceView.swift; sourceTree = "<group>"; };
 		BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentImageView.swift; sourceTree = "<group>"; };
-		C1C66198298D993580390B4D /* Cogwear.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cogwear.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1C66198298D993580390B4D /* Cogwear.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Cogwear.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C4B6DB329E5D30FBB7C0E731 /* AddPieceFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPieceFlowView.swift; sourceTree = "<group>"; };
 		C55BF1FB8A7A0AEF5DAFCFE0 /* KN-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "KN-02.png"; sourceTree = "<group>"; };
 		C68DDE3C8038568BFABEFEE1 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
@@ -165,7 +163,6 @@
 			children = (
 				4B023C3534E7181D9F09FC84 /* AddPiece */,
 				5E3F22B20F7ECF46D1AB6D74 /* Closet */,
-				7C646BA9AF40F19CB211C057 /* Log */,
 				5E9753E7A0AF9DDF925ED338 /* Map */,
 				60C54E4587B7D70286715EB3 /* Spin */,
 			);
@@ -236,14 +233,6 @@
 				B8AACC09C83B8A371EDF5601 /* SampleGarments */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		7C646BA9AF40F19CB211C057 /* Log */ = {
-			isa = PBXGroup;
-			children = (
-				0BE501F01315830404731EBB /* LogView.swift */,
-			);
-			path = Log;
 			sourceTree = "<group>";
 		};
 		9288C790A3F94897E0564594 /* Products */ = {
@@ -365,6 +354,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					358D3726071B7703C271FF55 = {
+						DevelopmentTeam = "";
+					};
+				};
 			};
 			buildConfigurationList = 1650AC7C5BFCAA7578123442 /* Build configuration list for PBXProject "Cogwear" */;
 			developmentRegion = en;
@@ -433,7 +427,6 @@
 				34FD540033519EEE963559FF /* GearWheelView.swift in Sources */,
 				C13835F0B619E057A708F20F /* ImageStore.swift in Sources */,
 				4164754500EADAFDF0785A51 /* InstrumentButtons.swift in Sources */,
-				441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */,
 				03EDA6AA9BE71844DA27C698 /* MapView.swift in Sources */,
 				3AF1BAB0D45C010C25789D2B /* Piece.swift in Sources */,
 				2E4C6D208D89E7BC80C03B35 /* PieceKind.swift in Sources */,
@@ -477,10 +470,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = KJB7WA692N;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Cogwear/Info.plist;
@@ -491,7 +483,6 @@
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app;
 				PRODUCT_NAME = Cogwear;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -523,10 +514,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = KJB7WA692N;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Cogwear/Info.plist;
@@ -537,7 +527,6 @@
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app;
 				PRODUCT_NAME = Cogwear;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				TARGETED_DEVICE_FAMILY = "1,2";
