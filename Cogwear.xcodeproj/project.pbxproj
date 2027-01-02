@@ -105,7 +105,7 @@
 		B8D9543797AEC7DCAB540E27 /* FeedbackBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackBus.swift; sourceTree = "<group>"; };
 		BABFC8A33804FD152308269E /* EditPieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPieceView.swift; sourceTree = "<group>"; };
 		BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentImageView.swift; sourceTree = "<group>"; };
-		C1C66198298D993580390B4D /* Cogwear.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Cogwear.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1C66198298D993580390B4D /* Cogwear.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cogwear.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C4B6DB329E5D30FBB7C0E731 /* AddPieceFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPieceFlowView.swift; sourceTree = "<group>"; };
 		C55BF1FB8A7A0AEF5DAFCFE0 /* KN-02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "KN-02.png"; sourceTree = "<group>"; };
 		C68DDE3C8038568BFABEFEE1 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
@@ -365,11 +365,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
-				TargetAttributes = {
-					358D3726071B7703C271FF55 = {
-						DevelopmentTeam = "";
-					};
-				};
 			};
 			buildConfigurationList = 1650AC7C5BFCAA7578123442 /* Build configuration list for PBXProject "Cogwear" */;
 			developmentRegion = en;
@@ -482,9 +477,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = KJB7WA692N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Cogwear/Info.plist;
@@ -495,6 +491,7 @@
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app;
 				PRODUCT_NAME = Cogwear;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -526,9 +523,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGNING_REQUIRED = NO;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = KJB7WA692N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Cogwear/Info.plist;
@@ -539,6 +537,7 @@
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.cogwear.app;
 				PRODUCT_NAME = Cogwear;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				TARGETED_DEVICE_FAMILY = "1,2";
