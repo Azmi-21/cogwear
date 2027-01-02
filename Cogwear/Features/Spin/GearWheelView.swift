@@ -17,6 +17,7 @@ struct GearWheelView: View {
     var spinTargetID: UUID?
     var spinDuration: TimeInterval
     var reduceMotion: Bool
+    var isHeld: Bool = false
     var onToothTick: () -> Void
     var onLand: () -> Void
     var onTapEmpty: () -> Void
@@ -91,7 +92,7 @@ struct GearWheelView: View {
             .accessibilityLabel(kind == .top ? "Tops wheel" : "Bottoms wheel")
             .accessibilityValue(selectedPiece?.accessibilityLabel ?? "Empty")
             .accessibilityAdjustableAction { direction in
-                guard !pieces.isEmpty, !isSpinning else { return }
+                guard !pieces.isEmpty, !isSpinning, !isHeld else { return }
                 guard let current = selectedIndex else { return }
                 let next = direction == .increment
                     ? (current + 1) % pieces.count
@@ -115,6 +116,12 @@ struct GearWheelView: View {
         }
         .onChange(of: pieces.map(\.id)) { _, _ in
             syncAngleToSelection(animated: false)
+        }
+        .onChange(of: isHeld) { _, held in
+            if held {
+                inertiaTask?.cancel()
+                syncAngleToSelection(animated: !reduceMotion)
+            }
         }
         .onDisappear {
             inertiaTask?.cancel()
@@ -147,7 +154,6 @@ struct GearWheelView: View {
         .accessibilityLabel(kind == .top ? "Add a top" : "Add a bottom")
     }
 
-    /// Each wheel lives in its own half of the stage, so hits don't steal from the other wheel.
     private func stageY(in size: CGSize) -> CGFloat {
         kind == .top ? size.height * 0.90 : size.height * 0.10
     }
@@ -158,7 +164,6 @@ struct GearWheelView: View {
         let opacity = max(0.18, 1.0 - 0.72 * t)
         let tilt = delta * 0.28
         let itemAngle = rimAngle(delta: delta)
-        // Fixed cog slot — every piece fits the same box; image aspect no longer blows up size.
         let boxW = (kind == .top ? 0.78 : 0.62) * pitch
         let boxH = (kind == .top ? 1.02 : 1.22) * pitch
         let anchorX = max(0.05, min(piece.centerLineX, 0.95))
@@ -206,7 +211,6 @@ struct GearWheelView: View {
         .accessibilityHidden(true)
     }
 
-    /// Top wheel is touched at the bottom of its circle, so horizontal drag must be inverted.
     private var swipeSign: Double { kind == .top ? -1 : 1 }
 
     private func rimAngle(delta: Double) -> Double {
@@ -238,9 +242,13 @@ struct GearWheelView: View {
 
     private func select(index: Int, animated: Bool) {
         guard pieces.indices.contains(index) else { return }
-        selectedID = pieces[index].id
+        let id = pieces[index].id
+        let alreadyShowing = id == selectedID
+        selectedID = id
         applyAngle(-angleFor(index: index), animated: animated)
-        onLand()
+        if !alreadyShowing {
+            onLand()
+        }
     }
 
     private func applyAngle(_ target: Double, animated: Bool) {
@@ -270,11 +278,13 @@ struct GearWheelView: View {
         angle = start
         lastTickIndex = Int((start / stepBase).rounded())
 
+        // Extra turns must be whole revolutions so the eased end matches the selected piece.
+        let extraTurns = kind == .top ? 1.0 : 2.0
         var target = baseTarget
         while target > start {
-            target -= 2 * Double.pi
+            target -= 2 * .pi
         }
-        target -= kind == .top ? (2 * Double.pi) : (2.4 * Double.pi)
+        target -= extraTurns * 2 * .pi
 
         if reduceMotion {
             angle = baseTarget
@@ -374,9 +384,22 @@ struct GearWheelView: View {
                     dragAngle = 0
                     lastDragSample = nil
                     isDragging = false
+                    if isHeld {
+                        syncAngleToSelection(animated: true)
+                        return
+                    }
                     if let index = indexNear(point: value.location, center: center) {
                         select(index: index, animated: true)
                     }
+                    return
+                }
+
+                if isHeld {
+                    angle += dragAngle
+                    dragAngle = 0
+                    lastDragSample = nil
+                    isDragging = false
+                    syncAngleToSelection(animated: true)
                     return
                 }
 
@@ -427,7 +450,11 @@ struct GearWheelView: View {
 
     private func snapToNearest() {
         guard !pieces.isEmpty else { return }
-        // Map continuous angle onto the actual piece indices (not the padded tooth count).
+        if isHeld {
+            isDragging = false
+            syncAngleToSelection(animated: true)
+            return
+        }
         var bestIndex = 0
         var bestDelta = Double.greatestFiniteMagnitude
         for index in pieces.indices {

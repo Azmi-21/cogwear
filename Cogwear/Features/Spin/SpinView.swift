@@ -17,6 +17,7 @@ struct SpinView: View {
     @State private var topSpinTarget: UUID?
     @State private var bottomSpinTarget: UUID?
     @State private var skipBanner: String?
+    @State private var confirmDelete: Piece?
 
     private var tops: [Piece] { pieces.filter { $0.kind == .top } }
     private var bottoms: [Piece] { pieces.filter { $0.kind == .bottom } }
@@ -78,6 +79,19 @@ struct SpinView: View {
                 if didSave { onOpenCloset() }
             }
         }
+        .confirmationDialog(
+            "Delete \(confirmDelete?.code ?? "")?",
+            isPresented: Binding(
+                get: { confirmDelete != nil },
+                set: { if !$0 { confirmDelete = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) {
+                if let confirmDelete { deletePiece(confirmDelete) }
+            }
+            Button("Cancel", role: .cancel) { confirmDelete = nil }
+        }
         .onChange(of: pieces.map(\.id)) { _, _ in
             ensureSelection()
         }
@@ -97,6 +111,7 @@ struct SpinView: View {
                     spinTargetID: topSpinTarget,
                     spinDuration: 1.85,
                     reduceMotion: reduceMotion,
+                    isHeld: session.holdTop,
                     onToothTick: { FeedbackBus.shared.toothTick() },
                     onLand: {
                         spinningTop = false
@@ -118,6 +133,7 @@ struct SpinView: View {
                     spinTargetID: bottomSpinTarget,
                     spinDuration: 2.45,
                     reduceMotion: reduceMotion,
+                    isHeld: session.holdBottom,
                     onToothTick: { FeedbackBus.shared.toothTick() },
                     onLand: {
                         spinningBottom = false
@@ -206,18 +222,39 @@ struct SpinView: View {
                     .foregroundStyle(CogColor.muted)
             }
             Spacer(minLength: 0)
-            Button(held ? "Held" : "Hold") {
-                bindingHold(kind).wrappedValue.toggle()
-            }
-            .buttonStyle(OutlinedInkButtonStyle(active: held))
-            .disabled(piece == nil || !SpinEngine.canHold(pieces: snapshots, kind: kind) || isBusy)
 
-            Button(dirty ? "Dirty" : "Mark dirty") {
-                piece?.isDirty.toggle()
-                try? modelContext.save()
+            if held {
+                Button("Held") {
+                    bindingHold(kind).wrappedValue = false
+                }
+                .buttonStyle(OutlinedInkButtonStyle(active: true))
+                .disabled(piece == nil || isBusy)
+
+                Button("Hide") {
+                    hidePiece(piece)
+                }
+                .buttonStyle(OutlinedInkButtonStyle())
+                .disabled(piece == nil || isBusy)
+
+                Button("Delete") {
+                    confirmDelete = piece
+                }
+                .buttonStyle(OutlinedInkButtonStyle(active: true, signalWhenActive: true))
+                .disabled(piece == nil || isBusy)
+            } else {
+                Button("Hold") {
+                    bindingHold(kind).wrappedValue = true
+                }
+                .buttonStyle(OutlinedInkButtonStyle())
+                .disabled(piece == nil || !SpinEngine.canHold(pieces: snapshots, kind: kind) || isBusy)
+
+                Button(dirty ? "Dirty" : "Mark dirty") {
+                    piece?.isDirty.toggle()
+                    try? modelContext.save()
+                }
+                .buttonStyle(OutlinedInkButtonStyle(active: dirty, signalWhenActive: true))
+                .disabled(piece == nil || isBusy)
             }
-            .buttonStyle(OutlinedInkButtonStyle(active: dirty, signalWhenActive: true))
-            .disabled(piece == nil || isBusy)
         }
     }
 
@@ -276,9 +313,11 @@ struct SpinView: View {
     private func ensureSelection() {
         if session.selectedTopID == nil || !tops.contains(where: { $0.id == session.selectedTopID }) {
             session.selectedTopID = tops.first(where: { !$0.isDirty })?.id ?? tops.first?.id
+            session.holdTop = false
         }
         if session.selectedBottomID == nil || !bottoms.contains(where: { $0.id == session.selectedBottomID }) {
             session.selectedBottomID = bottoms.first(where: { !$0.isDirty })?.id ?? bottoms.first?.id
+            session.holdBottom = false
         }
     }
 
@@ -301,15 +340,11 @@ struct SpinView: View {
             generator: &rng
         )
 
-        if topPick.reason == .allOtherDirty {
-            messages.append("Every other top is dirty")
-        } else if topPick.reason == .insufficientPieces && !session.holdTop {
-            messages.append("Need two tops to spin")
+        if let message = skipMessage(for: topPick, kind: .top, held: session.holdTop) {
+            messages.append(message)
         }
-        if bottomPick.reason == .allOtherDirty {
-            messages.append("Every other bottom is dirty")
-        } else if bottomPick.reason == .insufficientPieces && !session.holdBottom {
-            messages.append("Need two bottoms to spin")
+        if let message = skipMessage(for: bottomPick, kind: .bottom, held: session.holdBottom) {
+            messages.append(message)
         }
 
         if topPick.reason == .none, let id = topPick.pieceID {
@@ -321,11 +356,27 @@ struct SpinView: View {
             spinningBottom = true
         }
 
-        if let message = messages.first {
-            skipBanner = message
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.4) {
+        if !messages.isEmpty {
+            skipBanner = messages.joined(separator: " · ")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
                 skipBanner = nil
             }
+        }
+    }
+
+    private func skipMessage(for pick: SpinPick, kind: PieceKind, held: Bool) -> String? {
+        let label = kind == .top ? "tops" : "bottoms"
+        switch pick.reason {
+        case .allOtherDirty:
+            let active = SpinEngine.activePieces(snapshots, kind: kind)
+            if !active.isEmpty, active.allSatisfy(\.isDirty) {
+                return "All \(label) are dirty"
+            }
+            return "Every other \(kind == .top ? "top" : "bottom") is dirty"
+        case .insufficientPieces where !held:
+            return "Need two \(label) to spin"
+        default:
+            return nil
         }
     }
 
@@ -340,6 +391,26 @@ struct SpinView: View {
         for piece in dirty { piece.isDirty = false }
         try? modelContext.save()
         FeedbackBus.shared.laundryDone()
+    }
+
+    private func hidePiece(_ piece: Piece?) {
+        guard let piece else { return }
+        if piece.id == session.selectedTopID { session.holdTop = false }
+        if piece.id == session.selectedBottomID { session.holdBottom = false }
+        piece.isArchived = true
+        try? modelContext.save()
+        ensureSelection()
+    }
+
+    private func deletePiece(_ piece: Piece) {
+        if piece.id == session.selectedTopID { session.holdTop = false }
+        if piece.id == session.selectedBottomID { session.holdBottom = false }
+        ImageStore.delete(fileName: piece.cutOutFileName)
+        ImageStore.delete(fileName: piece.originalFileName)
+        modelContext.delete(piece)
+        try? modelContext.save()
+        confirmDelete = nil
+        ensureSelection()
     }
 
     private func announceResult() {

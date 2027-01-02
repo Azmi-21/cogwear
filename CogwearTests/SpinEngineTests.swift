@@ -67,6 +67,26 @@ final class SpinEngineTests: XCTestCase {
         XCTAssertTrue(SpinEngine.canSpin(pieces: pieces, kind: .top, held: false))
     }
 
+    func testAllDirtyBothKinds() {
+        let pieces = [
+            snap(id: id(1), kind: .top, dirty: true),
+            snap(id: id(2), kind: .top, dirty: true),
+            snap(id: id(3), kind: .bottom, dirty: true),
+            snap(id: id(4), kind: .bottom, dirty: true)
+        ]
+        var rng = SeededGenerator(seed: 1)
+        let top = SpinEngine.pickRandom(
+            pieces: pieces, kind: .top, currentID: id(1), held: false, generator: &rng
+        )
+        let bottom = SpinEngine.pickRandom(
+            pieces: pieces, kind: .bottom, currentID: id(3), held: false, generator: &rng
+        )
+        XCTAssertEqual(top.reason, .allOtherDirty)
+        XCTAssertEqual(bottom.reason, .allOtherDirty)
+        XCTAssertTrue(SpinEngine.activePieces(pieces, kind: .top).allSatisfy(\.isDirty))
+        XCTAssertTrue(SpinEngine.activePieces(pieces, kind: .bottom).allSatisfy(\.isDirty))
+    }
+
     private func id(_ value: Int) -> UUID {
         UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", value))!
     }
