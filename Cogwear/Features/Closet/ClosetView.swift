@@ -161,6 +161,7 @@ struct ClosetView: View {
         laundryUndoIDs = dirty.map(\.id)
         for piece in dirty { piece.isDirty = false }
         try? modelContext.save()
+        FeedbackBus.shared.laundryDone()
     }
 
     private func restoreDirty() {

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Hunting Tooth</string>
+	<string>dailyWear</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -38,9 +38,9 @@
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Cogwear photographs garments to cut them out and add them to your closet.</string>
+	<string>dailyWear photographs garments to cut them out and add them to your closet.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Cogwear imports garment photos from your library to cut them out and add them to your closet.</string>
+	<string>dailyWear imports garment photos from your library to cut them out and add them to your closet.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 </dict>

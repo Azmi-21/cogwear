@@ -117,6 +117,8 @@ struct MapView: View {
         let dirty = top.isDirty || bottom.isDirty
 
         return Button {
+            session.holdTop = false
+            session.holdBottom = false
             session.select(topID: top.id, bottomID: bottom.id)
         } label: {
             ZStack {
@@ -133,9 +135,9 @@ struct MapView: View {
                 }
             }
             .overlay {
-                if isToday {
-                    Rectangle().stroke(CogColor.signal, lineWidth: 2)
-                } else if isCurrent {
+                if isCurrent {
+                    Rectangle().stroke(CogColor.signal, lineWidth: 2.5)
+                } else if isToday {
                     Rectangle().stroke(CogColor.ink, lineWidth: 2)
                 } else {
                     Rectangle().stroke(CogColor.ink.opacity(0.25), lineWidth: 1)

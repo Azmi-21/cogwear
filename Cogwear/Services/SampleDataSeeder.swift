@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 import UIKit
 
-/// Demo closet from the Hunting Tooth Claude artifact (`Reference/artifact/app.js`).
+/// Demo closet from the reference Claude artifact (`Reference/artifact/app.js`).
 enum SampleDataSeeder {
     private static let seededKey = "cogwear.didSeedPlaceholders.v2"
 

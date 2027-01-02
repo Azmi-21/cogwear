@@ -1,6 +1,6 @@
-# Cogwear
+# dailyWear
 
-Native iPhone app that answers “what do I wear today?” in under 10 seconds.
+Native iPhone app (project name Cogwear) that answers “what do I wear today?” in under 10 seconds.
 
 Spin two wheels (tops and bottoms), get a random outfit, log it. Offline, no account, no ads.
 
