@@ -34,13 +34,6 @@ final class Piece {
         set { kindRaw = newValue.rawValue }
     }
 
-    var timesWorn: Int {
-        switch kind {
-        case .top: topWearEntries.count
-        case .bottom: bottomWearEntries.count
-        }
-    }
-
     var dominantColor: Color {
         let r = Double((dominantColorHex >> 16) & 0xFF) / 255
         let g = Double((dominantColorHex >> 8) & 0xFF) / 255

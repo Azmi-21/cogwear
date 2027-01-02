@@ -28,11 +28,6 @@ enum SpinEngine {
         activePieces(pieces, kind: kind).filter { !$0.isDirty }
     }
 
-    static func cleanCombinationCount(tops: [PieceSnapshot], bottoms: [PieceSnapshot]) -> Int {
-        cleanPieces(tops, kind: .top).count * cleanPieces(bottoms, kind: .bottom).count
-    }
-
-    /// Spin is offered when the wheel has at least two active pieces and is not held.
     static func canSpin(pieces: [PieceSnapshot], kind: PieceKind, held: Bool) -> Bool {
         if held { return false }
         return activePieces(pieces, kind: kind).count >= 2

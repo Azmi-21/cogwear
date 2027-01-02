@@ -25,6 +25,7 @@ struct GearWheelView: View {
     @State private var angle: Double = 0
     @State private var dragAngle: Double = 0
     @State private var velocity: Double = 0
+    @State private var lastDragSample: (time: Date, translation: CGFloat)?
     @State private var inertiaTask: Task<Void, Never>?
     @State private var spinTask: Task<Void, Never>?
     @State private var lastTickIndex: Int = 0
@@ -67,7 +68,7 @@ struct GearWheelView: View {
                 } else {
                     ForEach(Array(pieces.enumerated()), id: \.element.id) { index, piece in
                         let delta = normalizedDelta(angleFor(index: index) + angle + dragAngle)
-                        if abs(delta) < 1.45 {
+                        if abs(delta) < 1.55 {
                             garment(piece: piece, delta: delta, radius: radius, pitch: pitch, center: center)
                                 .onTapGesture {
                                     guard !isSpinning else { return }
@@ -155,7 +156,7 @@ struct GearWheelView: View {
         let t = min(1, abs(delta) / 1.15)
         let scale = max(0.42, 1.0 - 0.4 * t)
         let opacity = max(0.18, 1.0 - 0.72 * t)
-        let tilt = delta * 0.35
+        let tilt = delta * 0.28
         let itemAngle = rimAngle(delta: delta)
         let span = max(0.35, min(piece.spanWidth, 0.95))
         let width = (kind == .top ? 0.50 : 0.40) * pitch / span
@@ -163,10 +164,8 @@ struct GearWheelView: View {
         let anchorX = max(0.05, min(piece.centerLineX, 0.95))
         let rimX = center.x + CGFloat(cos(itemAngle)) * radius
         let rimY = center.y + CGFloat(sin(itemAngle)) * radius
-        // Tops hang from the hem (bottom of image); bottoms hang from the waist (top of image).
         let x = rimX + (0.5 - anchorX) * width * scale
         let y = kind == .top ? rimY - height * scale * 0.5 : rimY + height * scale * 0.5
-        // Match artifact tags: tops above the cut-out, bottoms to the right of it.
         let tagX = kind == .top ? x : x + width * scale * 0.55
         let tagY = kind == .top ? y - height * scale * 0.55 : y - height * scale * 0.35
 
@@ -243,13 +242,17 @@ struct GearWheelView: View {
 
     private func applyAngle(_ target: Double, animated: Bool) {
         if animated && !reduceMotion {
-            withAnimation(.easeOut(duration: 0.35)) {
+            withAnimation(.interpolatingSpring(stiffness: 170, damping: 22)) {
                 angle = target
                 dragAngle = 0
             }
         } else {
-            angle = target
-            dragAngle = 0
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                angle = target
+                dragAngle = 0
+            }
         }
     }
 
@@ -259,12 +262,17 @@ struct GearWheelView: View {
         spinTask?.cancel()
 
         let baseTarget = -angleFor(index: index)
-        let revolutions = kind == .top ? -(.pi * 2.0) : -(.pi * 2.4)
-        let target = baseTarget + revolutions
         let start = angle + dragAngle
         dragAngle = 0
         angle = start
         lastTickIndex = Int((start / stepBase).rounded())
+
+        // Keep spinning in the same direction with a couple of full turns, landing on baseTarget.
+        var target = baseTarget
+        while target > start {
+            target -= 2 * Double.pi
+        }
+        target -= kind == .top ? (2 * Double.pi) : (2.4 * Double.pi)
 
         if reduceMotion {
             angle = baseTarget
@@ -273,13 +281,13 @@ struct GearWheelView: View {
             return
         }
 
-        let duration = spinDuration
+        let duration = max(spinDuration, 0.8)
         spinTask = Task { @MainActor in
             let startDate = Date()
             while !Task.isCancelled {
                 let elapsed = Date().timeIntervalSince(startDate)
                 let t = min(1, elapsed / duration)
-                let eased = 1 - pow(1 - t, 3)
+                let eased = 1 - pow(1 - t, 4)
                 angle = start + (target - start) * eased
 
                 let tickIndex = Int((angle / stepBase).rounded())
@@ -289,28 +297,55 @@ struct GearWheelView: View {
                 }
 
                 if t >= 1 {
-                    angle = baseTarget
+                    withAnimation(.interpolatingSpring(stiffness: 190, damping: 24)) {
+                        angle = baseTarget
+                    }
                     selectedID = targetID
                     onLand()
                     break
                 }
-                try? await Task.sleep(nanoseconds: 16_000_000)
+                try? await Task.sleep(nanoseconds: 8_000_000)
             }
         }
     }
 
     private func dragGesture(radius: CGFloat) -> some Gesture {
-        DragGesture(minimumDistance: 8)
+        DragGesture(minimumDistance: 4)
             .onChanged { value in
                 guard !isSpinning, !pieces.isEmpty else { return }
                 inertiaTask?.cancel()
-                dragAngle = Double(value.translation.width / max(radius, 1)) * 1.1
-                velocity = Double(value.velocity.width / max(radius, 1))
+                spinTask?.cancel()
+
+                var transaction = Transaction()
+                transaction.disablesAnimations = true
+                withTransaction(transaction) {
+                    dragAngle = Double(value.translation.width / max(radius, 1)) * 1.25
+                }
+
+                let now = Date()
+                if let last = lastDragSample {
+                    let dt = now.timeIntervalSince(last.time)
+                    if dt > 0.008 {
+                        let dx = value.translation.width - last.translation
+                        velocity = Double(dx / max(radius, 1) / dt)
+                        lastDragSample = (now, value.translation.width)
+                    }
+                } else {
+                    lastDragSample = (now, value.translation.width)
+                }
             }
-            .onEnded { _ in
+            .onEnded { value in
                 guard !isSpinning, !pieces.isEmpty else { return }
+                let predicted = value.predictedEndTranslation.width
+                let flick = Double((predicted - value.translation.width) / max(radius, 1)) * 2.2
+                if abs(flick) > abs(velocity) {
+                    velocity = flick
+                }
+                velocity = max(min(velocity, 18), -18)
+
                 angle += dragAngle
                 dragAngle = 0
+                lastDragSample = nil
                 startInertia()
             }
     }
@@ -318,22 +353,37 @@ struct GearWheelView: View {
     private func startInertia() {
         inertiaTask?.cancel()
         var v = velocity
+        let friction = 0.965
+        let stop = 0.08
         inertiaTask = Task { @MainActor in
+            var lastTick = Date()
             while !Task.isCancelled {
-                angle += v / 60
-                v *= 0.94
-                if abs(v) < 0.04 {
+                let now = Date()
+                let dt = min(max(now.timeIntervalSince(lastTick), 1.0 / 240.0), 1.0 / 30.0)
+                lastTick = now
+
+                angle += v * dt
+                v *= pow(friction, dt * 60)
+
+                let tickIndex = Int((angle / stepBase).rounded())
+                if tickIndex != lastTickIndex {
+                    lastTickIndex = tickIndex
+                    onToothTick()
+                }
+
+                if abs(v) < stop {
                     snapToNearest()
                     break
                 }
-                try? await Task.sleep(nanoseconds: 16_000_000)
+                try? await Task.sleep(nanoseconds: 8_000_000)
             }
         }
     }
 
     private func snapToNearest() {
         guard !pieces.isEmpty else { return }
-        let index = Int(((-angle / stepBase).rounded()))
+        let raw = (-angle / stepBase).rounded()
+        let index = Int(raw)
         let wrapped = ((index % pieces.count) + pieces.count) % pieces.count
         select(index: wrapped, animated: true)
     }

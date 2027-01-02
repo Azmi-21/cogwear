@@ -189,23 +189,17 @@ private struct ClosetRow: View {
                 Text(piece.name)
                     .font(CogFont.mono(14))
                     .foregroundStyle(CogColor.ink)
-                HStack(spacing: 8) {
-                    Text("Worn \(piece.timesWorn)×")
+                if piece.isDirty {
+                    Text("Dirty")
                         .font(CogFont.label(10))
                         .tracking(1.6)
-                        .foregroundStyle(CogColor.secondary)
-                    if piece.isDirty {
-                        Text("Dirty")
-                            .font(CogFont.label(10))
-                            .tracking(1.6)
-                            .foregroundStyle(CogColor.signal)
-                    }
+                        .foregroundStyle(CogColor.signal)
                 }
             }
             Spacer()
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(piece.accessibilityLabel + ", worn \(piece.timesWorn) times")
+        .accessibilityLabel(piece.accessibilityLabel)
     }
 }

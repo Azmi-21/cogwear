@@ -18,7 +18,6 @@
 		1939E34AF7152147A4C43D50 /* CodeAllocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CFF8A8B3A1855A22590BB3 /* CodeAllocator.swift */; };
 		2D93F07C601E1DC4F4AEE783 /* EZ-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C2484D150E8F68EDBC6EB69 /* EZ-01.png */; };
 		2E4C6D208D89E7BC80C03B35 /* PieceKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBB8039C61F1CDB66464407 /* PieceKind.swift */; };
-		314AB8207EC4FFB80129B168 /* Outfit3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBA4944DA1214C3302291CD /* Outfit3DView.swift */; };
 		34FD540033519EEE963559FF /* GearWheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501F2404DDD19A79B48FE2AB /* GearWheelView.swift */; };
 		3AF1BAB0D45C010C25789D2B /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613274738ED5FBB12FB660F1 /* Piece.swift */; };
 		3C975F9225E1E8A04ACDD7FD /* ShakeDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */; };
@@ -100,7 +99,6 @@
 		A5D4CB11D2098F43BF8AA724 /* CG-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "CG-01.png"; sourceTree = "<group>"; };
 		A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentButtons.swift; sourceTree = "<group>"; };
 		ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
-		AEBA4944DA1214C3302291CD /* Outfit3DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outfit3DView.swift; sourceTree = "<group>"; };
 		B09336840568AA2232CB3E26 /* CogwearApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CogwearApp.swift; sourceTree = "<group>"; };
 		B57456739A45E11686C2FAB4 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
 		B80A1311A70EBBC41FD25D61 /* FeedbackPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackPreferences.swift; sourceTree = "<group>"; };
@@ -169,7 +167,6 @@
 				5E3F22B20F7ECF46D1AB6D74 /* Closet */,
 				7C646BA9AF40F19CB211C057 /* Log */,
 				5E9753E7A0AF9DDF925ED338 /* Map */,
-				6BFA8DC3A0EC8BF5E7695D6E /* Outfit3D */,
 				60C54E4587B7D70286715EB3 /* Spin */,
 			);
 			path = Features;
@@ -239,14 +236,6 @@
 				B8AACC09C83B8A371EDF5601 /* SampleGarments */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		6BFA8DC3A0EC8BF5E7695D6E /* Outfit3D */ = {
-			isa = PBXGroup;
-			children = (
-				AEBA4944DA1214C3302291CD /* Outfit3DView.swift */,
-			);
-			path = Outfit3D;
 			sourceTree = "<group>";
 		};
 		7C646BA9AF40F19CB211C057 /* Log */ = {
@@ -451,7 +440,6 @@
 				4164754500EADAFDF0785A51 /* InstrumentButtons.swift in Sources */,
 				441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */,
 				03EDA6AA9BE71844DA27C698 /* MapView.swift in Sources */,
-				314AB8207EC4FFB80129B168 /* Outfit3DView.swift in Sources */,
 				3AF1BAB0D45C010C25789D2B /* Piece.swift in Sources */,
 				2E4C6D208D89E7BC80C03B35 /* PieceKind.swift in Sources */,
 				4853D1DEC2182EA603D28A3B /* ReviewPieceView.swift in Sources */,

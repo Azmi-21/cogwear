@@ -67,16 +67,6 @@ final class SpinEngineTests: XCTestCase {
         XCTAssertTrue(SpinEngine.canSpin(pieces: pieces, kind: .top, held: false))
     }
 
-    func testCleanCombinationCount() {
-        let pieces = [
-            snap(id: id(1), kind: .top, dirty: false),
-            snap(id: id(2), kind: .top, dirty: true),
-            snap(id: id(3), kind: .bottom, dirty: false),
-            snap(id: id(4), kind: .bottom, dirty: false)
-        ]
-        XCTAssertEqual(SpinEngine.cleanCombinationCount(tops: pieces, bottoms: pieces), 2)
-    }
-
     private func id(_ value: Int) -> UUID {
         UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", value))!
     }

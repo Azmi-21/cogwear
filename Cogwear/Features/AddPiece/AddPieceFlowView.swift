@@ -162,6 +162,7 @@ struct AddPieceFlowView: View {
             usedOriginal: usedOriginal,
             kind: analysis.kind,
             name: "",
+            brand: "",
             centerLineX: analysis.centerLineX,
             spanWidth: analysis.spanWidth,
             hemY: analysis.hemY,
@@ -180,10 +181,12 @@ struct AddPieceFlowView: View {
         let originalName = ImageStore.makeFileName(prefix: "orig")
         try? ImageStore.save(draft.cutOut, fileName: cutName)
         try? ImageStore.save(draft.original, fileName: originalName)
+        let brand = draft.brand.trimmingCharacters(in: .whitespacesAndNewlines)
         let piece = Piece(
             kind: draft.kind,
             code: code,
             name: draft.name.isEmpty ? code : draft.name,
+            brand: brand.isEmpty ? nil : brand,
             cutOutFileName: cutName,
             originalFileName: originalName,
             dominantColorHex: draft.dominantColorHex,
@@ -203,6 +206,7 @@ struct ReviewDraft {
     var usedOriginal: Bool
     var kind: PieceKind
     var name: String
+    var brand: String
     var centerLineX: Double
     var spanWidth: Double
     var hemY: Double

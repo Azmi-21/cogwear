@@ -17,7 +17,6 @@ struct SpinView: View {
     @State private var topSpinTarget: UUID?
     @State private var bottomSpinTarget: UUID?
     @State private var skipBanner: String?
-    @State private var show3D = false
 
     private var tops: [Piece] { pieces.filter { $0.kind == .top } }
     private var bottoms: [Piece] { pieces.filter { $0.kind == .bottom } }
@@ -34,8 +33,6 @@ struct SpinView: View {
         VStack(spacing: 0) {
             if showsChrome {
                 SpinHeaderBar(
-                    topCount: tops.count,
-                    bottomCount: bottoms.count,
                     dirtyCount: pieces.filter(\.isDirty).count,
                     soundsEnabled: Binding(
                         get: { feedback.soundsEnabled },
@@ -46,13 +43,9 @@ struct SpinView: View {
                 )
             }
 
-            ZStack(alignment: .topLeading) {
+            ZStack(alignment: .top) {
                 wheels
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-                cleanFitsBadge
-                    .padding(.leading, 14)
-                    .padding(.top, 10)
 
                 if let skipBanner {
                     Text(skipBanner)
@@ -63,7 +56,7 @@ struct SpinView: View {
                         .cogHairlineBorder(1)
                         .frame(maxWidth: .infinity)
                         .padding(.horizontal, 14)
-                        .padding(.top, 72)
+                        .padding(.top, 12)
                 }
             }
 
@@ -82,24 +75,6 @@ struct SpinView: View {
             spin()
         }
         .sheet(isPresented: $showAdd) { AddPieceFlowView() }
-        .fullScreenCover(isPresented: $show3D) {
-            Outfit3DView(top: selectedTop, bottom: selectedBottom)
-        }
-    }
-
-    private var cleanFitsBadge: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("\(cleanComboCount)")
-                .font(CogFont.display(64))
-                .foregroundStyle(CogColor.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-            Text("Clean fits")
-                .cogLabelStyle(11)
-                .foregroundStyle(CogColor.secondary)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(cleanComboCount) clean fits")
     }
 
     private var wheels: some View {
@@ -113,7 +88,7 @@ struct SpinView: View {
                 ),
                 isSpinning: spinningTop,
                 spinTargetID: topSpinTarget,
-                spinDuration: 1.5,
+                spinDuration: 1.85,
                 reduceMotion: reduceMotion,
                 onToothTick: { FeedbackBus.shared.toothTick() },
                 onLand: {
@@ -133,7 +108,7 @@ struct SpinView: View {
                 ),
                 isSpinning: spinningBottom,
                 spinTargetID: bottomSpinTarget,
-                spinDuration: 2.2,
+                spinDuration: 2.45,
                 reduceMotion: reduceMotion,
                 onToothTick: { FeedbackBus.shared.toothTick() },
                 onLand: {
@@ -193,11 +168,6 @@ struct SpinView: View {
                 .frame(height: 42)
                 .disabled(!canSpinAny)
                 .accessibilityIdentifier("spinButton")
-
-                Button("3D") { show3D = true }
-                    .buttonStyle(OutlinedInkButtonStyle())
-                    .frame(height: 42)
-                    .disabled(selectedTop == nil || selectedBottom == nil)
 
                 Button("Wear today") { logWear() }
                     .buttonStyle(FilledInkButtonStyle())
@@ -273,10 +243,6 @@ struct SpinView: View {
         }
     }
 
-    private var cleanComboCount: Int {
-        SpinEngine.cleanCombinationCount(tops: snapshots, bottoms: snapshots)
-    }
-
     private var codeLine: String {
         "\((selectedTop?.code) ?? "—") × \((selectedBottom?.code) ?? "—")"
     }
@@ -340,25 +306,10 @@ struct SpinView: View {
         if topPick.reason == .none, let id = topPick.pieceID {
             topSpinTarget = id
             spinningTop = true
-            Task { @MainActor in
-                let delay = reduceMotion ? 0.15 : 1.5
-                try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
-                session.selectedTopID = id
-                spinningTop = false
-                FeedbackBus.shared.landTap()
-            }
         }
         if bottomPick.reason == .none, let id = bottomPick.pieceID {
             bottomSpinTarget = id
             spinningBottom = true
-            Task { @MainActor in
-                let delay = reduceMotion ? 0.2 : 2.2
-                try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
-                session.selectedBottomID = id
-                spinningBottom = false
-                FeedbackBus.shared.landTap()
-                announceResult()
-            }
         }
 
         if let message = messages.first {
@@ -388,18 +339,14 @@ struct SpinView: View {
 }
 
 struct SpinHeaderBar: View {
-    let topCount: Int
-    let bottomCount: Int
     let dirtyCount: Int
     @Binding var soundsEnabled: Bool
     var onAdd: () -> Void
     var onLaundry: () -> Void
 
-    private var fits: Int { topCount * bottomCount }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Hunting Tooth")
                         .font(CogFont.display(26))
@@ -413,21 +360,13 @@ struct SpinHeaderBar: View {
 
                 Spacer(minLength: 4)
 
-                VStack(alignment: .trailing, spacing: 4) {
-                    Text("\(topCount) tops × \(bottomCount) bottoms = \(fits) fits")
+                HStack(spacing: 6) {
+                    Circle().fill(CogColor.signal).frame(width: 7, height: 7)
+                    Text("Spin for one")
                         .font(CogFont.label(8))
-                        .tracking(0.8)
+                        .tracking(1.2)
                         .textCase(.uppercase)
-                        .foregroundStyle(CogColor.ink)
-                        .multilineTextAlignment(.trailing)
-                    HStack(spacing: 6) {
-                        Circle().fill(CogColor.signal).frame(width: 7, height: 7)
-                        Text("Spin for one")
-                            .font(CogFont.label(8))
-                            .tracking(1.2)
-                            .textCase(.uppercase)
-                            .foregroundStyle(CogColor.signal)
-                    }
+                        .foregroundStyle(CogColor.signal)
                 }
             }
 

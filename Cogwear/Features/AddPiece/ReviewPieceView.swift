@@ -39,6 +39,7 @@ struct ReviewPieceView: View {
                 }
 
                 TextField("Name (optional)", text: $draft.name)
+                TextField("Brand (optional)", text: $draft.brand)
 
                 Text("Suggested \(CodeAllocator.nextCode(kind: draft.kind, existingCodes: existingCodes))")
                     .font(CogFont.mono(12))
