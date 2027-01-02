@@ -102,8 +102,8 @@ struct SpinView: View {
                     reduceMotion: reduceMotion,
                     onToothTick: { FeedbackBus.shared.toothTick() },
                     onLand: {
-                        if let topSpinTarget { session.selectedTopID = topSpinTarget }
                         spinningTop = false
+                        topSpinTarget = nil
                         FeedbackBus.shared.landTap()
                     },
                     onTapEmpty: { showAdd = true }
@@ -123,8 +123,8 @@ struct SpinView: View {
                     reduceMotion: reduceMotion,
                     onToothTick: { FeedbackBus.shared.toothTick() },
                     onLand: {
-                        if let bottomSpinTarget { session.selectedBottomID = bottomSpinTarget }
                         spinningBottom = false
+                        bottomSpinTarget = nil
                         FeedbackBus.shared.landTap()
                         announceResult()
                     },
@@ -343,6 +343,7 @@ struct SpinView: View {
         guard !dirty.isEmpty else { return }
         for piece in dirty { piece.isDirty = false }
         try? modelContext.save()
+        FeedbackBus.shared.laundryDone()
     }
 
     private func announceResult() {
@@ -361,10 +362,10 @@ struct SpinHeaderBar: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Hunting Tooth")
+                    Text("dailyWear")
                         .font(CogFont.display(26))
                         .foregroundStyle(CogColor.ink)
-                    Text("Closet movement")
+                    Text("What to wear today")
                         .font(CogFont.label(9))
                         .tracking(1.6)
                         .textCase(.uppercase)

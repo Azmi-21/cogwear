@@ -29,6 +29,7 @@ struct GearWheelView: View {
     @State private var inertiaTask: Task<Void, Never>?
     @State private var spinTask: Task<Void, Never>?
     @State private var lastTickIndex: Int = 0
+    @State private var isDragging = false
 
     private var stepBase: Double {
         2 * .pi / Double(max(pieces.count, 7))
@@ -102,7 +103,8 @@ struct GearWheelView: View {
         .clipped()
         .onAppear { syncAngleToSelection(animated: false) }
         .onChange(of: selectedID) { _, _ in
-            if !isSpinning { syncAngleToSelection(animated: !reduceMotion) }
+            guard !isSpinning, !isDragging else { return }
+            syncAngleToSelection(animated: !reduceMotion)
         }
         .onChange(of: spinTargetID) { _, target in
             guard let target, isSpinning else { return }
@@ -338,6 +340,7 @@ struct GearWheelView: View {
                 let travel = hypot(value.translation.width, value.translation.height)
                 guard travel > 6 else { return }
 
+                isDragging = true
                 inertiaTask?.cancel()
                 spinTask?.cancel()
 
@@ -371,6 +374,7 @@ struct GearWheelView: View {
                 if travel < 10 {
                     dragAngle = 0
                     lastDragSample = nil
+                    isDragging = false
                     if let index = indexNear(point: value.location, center: center) {
                         select(index: index, animated: true)
                     }
@@ -418,6 +422,7 @@ struct GearWheelView: View {
                 }
                 try? await Task.sleep(nanoseconds: 8_000_000)
             }
+            isDragging = false
         }
     }
 
@@ -433,6 +438,7 @@ struct GearWheelView: View {
                 bestIndex = index
             }
         }
+        isDragging = false
         select(index: bestIndex, animated: true)
     }
 }
