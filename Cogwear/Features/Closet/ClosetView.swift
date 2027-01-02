@@ -3,26 +3,30 @@ import SwiftData
 
 struct ClosetView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(filter: #Predicate<Piece> { !$0.isArchived }, sort: \Piece.code)
-    private var pieces: [Piece]
+    @Query(sort: \Piece.code) private var allPieces: [Piece]
 
     @State private var showAdd = false
     @State private var editing: Piece?
     @State private var confirmDelete: Piece?
     @State private var laundryUndoIDs: [UUID] = []
     @State private var showRemovePlaceholders = false
+    @State private var showingHidden = false
+
+    private var visiblePieces: [Piece] { allPieces.filter { !$0.isArchived } }
+    private var hiddenPieces: [Piece] { allPieces.filter(\.isArchived) }
+    private var pieces: [Piece] { showingHidden ? hiddenPieces : visiblePieces }
 
     private var tops: [Piece] { pieces.filter { $0.kind == .top } }
     private var bottoms: [Piece] { pieces.filter { $0.kind == .bottom } }
-    private var dirtyCount: Int { pieces.filter(\.isDirty).count }
-    private var hasPlaceholders: Bool { pieces.contains(where: \.isPlaceholder) }
+    private var dirtyCount: Int { visiblePieces.filter(\.isDirty).count }
+    private var hasPlaceholders: Bool { visiblePieces.contains(where: \.isPlaceholder) }
 
     var body: some View {
         VStack(spacing: 0) {
             screenHeader
 
             List {
-                if hasPlaceholders {
+                if !showingHidden, hasPlaceholders {
                     Section {
                         Button("Remove sample garments") {
                             showRemovePlaceholders = true
@@ -32,8 +36,16 @@ struct ClosetView: View {
                     }
                 }
 
-                section(title: PieceKind.top.sectionTitle, items: tops)
-                section(title: PieceKind.bottom.sectionTitle, items: bottoms)
+                if showingHidden, hiddenPieces.isEmpty {
+                    Section {
+                        Text("No hidden garments")
+                            .foregroundStyle(CogColor.secondary)
+                            .font(CogFont.mono(14))
+                    }
+                } else {
+                    section(title: PieceKind.top.sectionTitle, items: tops)
+                    section(title: PieceKind.bottom.sectionTitle, items: bottoms)
+                }
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
@@ -88,24 +100,34 @@ struct ClosetView: View {
     }
 
     private var screenHeader: some View {
-        HStack {
-            Text("Closet")
+        HStack(spacing: 8) {
+            Text(showingHidden ? "Hidden" : "Closet")
                 .font(CogFont.display(32))
                 .foregroundStyle(CogColor.ink)
             Spacer()
-            Button(dirtyCount == 0 ? "Laundry done" : "Laundry done (\(dirtyCount))") {
-                markLaundryDone()
+            Button(showingHidden ? "Closet" : hiddenButtonTitle) {
+                showingHidden.toggle()
             }
-            .buttonStyle(OutlinedInkButtonStyle())
-            .disabled(dirtyCount == 0 && laundryUndoIDs.isEmpty)
-            Button("+ Add") { showAdd = true }
-                .buttonStyle(FilledInkButtonStyle())
+            .buttonStyle(OutlinedInkButtonStyle(active: showingHidden))
+            if !showingHidden {
+                Button(dirtyCount == 0 ? "Laundry done" : "Laundry done (\(dirtyCount))") {
+                    markLaundryDone()
+                }
+                .buttonStyle(OutlinedInkButtonStyle())
+                .disabled(dirtyCount == 0 && laundryUndoIDs.isEmpty)
+                Button("+ Add") { showAdd = true }
+                    .buttonStyle(FilledInkButtonStyle())
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .overlay(alignment: .bottom) {
             Rectangle().fill(CogColor.ink).frame(height: 1.5)
         }
+    }
+
+    private var hiddenButtonTitle: String {
+        hiddenPieces.isEmpty ? "Hidden" : "Hidden (\(hiddenPieces.count))"
     }
 
     @ViewBuilder
@@ -123,21 +145,32 @@ struct ClosetView: View {
                             Button(role: .destructive) { confirmDelete = piece } label: {
                                 Label("Delete", systemImage: "trash")
                             }
-                            Button {
-                                piece.isArchived = true
-                                try? modelContext.save()
-                            } label: {
-                                Label("Archive", systemImage: "archivebox")
+                            if showingHidden {
+                                Button {
+                                    piece.isArchived = false
+                                    try? modelContext.save()
+                                } label: {
+                                    Label("Unhide", systemImage: "eye")
+                                }
+                            } else {
+                                Button {
+                                    piece.isArchived = true
+                                    try? modelContext.save()
+                                } label: {
+                                    Label("Hide", systemImage: "eye.slash")
+                                }
                             }
                         }
                         .swipeActions(edge: .leading) {
-                            Button {
-                                piece.isDirty.toggle()
-                                try? modelContext.save()
-                            } label: {
-                                Label(piece.isDirty ? "Clean" : "Dirty", systemImage: "drop")
+                            if !showingHidden {
+                                Button {
+                                    piece.isDirty.toggle()
+                                    try? modelContext.save()
+                                } label: {
+                                    Label(piece.isDirty ? "Clean" : "Dirty", systemImage: "drop")
+                                }
+                                .tint(CogColor.signal)
                             }
-                            .tint(CogColor.signal)
                         }
                 }
             }
@@ -156,7 +189,7 @@ struct ClosetView: View {
     }
 
     private func markLaundryDone() {
-        let dirty = pieces.filter(\.isDirty)
+        let dirty = visiblePieces.filter(\.isDirty)
         guard !dirty.isEmpty else { return }
         laundryUndoIDs = dirty.map(\.id)
         for piece in dirty { piece.isDirty = false }
@@ -166,7 +199,7 @@ struct ClosetView: View {
 
     private func restoreDirty() {
         let ids = Set(laundryUndoIDs)
-        for piece in pieces where ids.contains(piece.id) {
+        for piece in allPieces where ids.contains(piece.id) {
             piece.isDirty = true
         }
         try? modelContext.save()

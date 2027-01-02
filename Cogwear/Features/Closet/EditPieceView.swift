@@ -36,7 +36,7 @@ struct EditPieceView: View {
 
                 Section("State") {
                     Toggle("Dirty", isOn: $piece.isDirty)
-                    Toggle("Archived", isOn: $piece.isArchived)
+                    Toggle("Hidden", isOn: $piece.isArchived)
                 }
             }
             .scrollContentBackground(.hidden)

@@ -82,7 +82,7 @@ extension Piece {
     var accessibilityLabel: String {
         var parts = ["\(kind.sectionTitle.dropLast()) \(code)", name]
         if isDirty { parts.append("dirty") }
-        if isArchived { parts.append("archived") }
+        if isArchived { parts.append("hidden") }
         return parts.joined(separator: ", ")
     }
 }
