@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>dailyWear</string>
+	<string>CogWear</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -38,9 +38,9 @@
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>dailyWear photographs garments to cut them out and add them to your closet.</string>
+	<string>CogWear photographs garments to cut them out and add them to your closet.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>dailyWear imports garment photos from your library to cut them out and add them to your closet.</string>
+	<string>CogWear imports garment photos from your library to cut them out and add them to your closet.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 </dict>

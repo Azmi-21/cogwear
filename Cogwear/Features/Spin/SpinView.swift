@@ -427,11 +427,13 @@ struct SpinHeaderBar: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("dailyWear")
-                        .font(CogFont.display(26))
-                        .foregroundStyle(CogColor.ink)
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Image("CogWearWordmark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 28)
+                        .accessibilityLabel("CogWear")
                     Text("What to wear today")
                         .font(CogFont.label(9))
                         .tracking(1.6)
