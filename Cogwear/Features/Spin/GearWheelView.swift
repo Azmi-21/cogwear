@@ -157,21 +157,21 @@ struct GearWheelView: View {
         let opacity = max(0.18, 1.0 - 0.72 * t)
         let tilt = delta * 0.28
         let itemAngle = rimAngle(delta: delta)
-        let span = max(0.35, min(piece.spanWidth, 0.95))
-        let width = (kind == .top ? 0.50 : 0.40) * pitch / span
-        let height = width * 1.28
+        // Fixed cog slot — every piece fits the same box; image aspect no longer blows up size.
+        let boxW = (kind == .top ? 0.78 : 0.62) * pitch
+        let boxH = (kind == .top ? 1.02 : 1.22) * pitch
         let anchorX = max(0.05, min(piece.centerLineX, 0.95))
         let rimX = center.x + CGFloat(cos(itemAngle)) * radius
         let rimY = center.y + CGFloat(sin(itemAngle)) * radius
-        let x = rimX + (0.5 - anchorX) * width * scale
-        let y = kind == .top ? rimY - height * scale * 0.5 : rimY + height * scale * 0.5
-        let tagX = kind == .top ? x : x + width * scale * 0.55
-        let tagY = kind == .top ? y - height * scale * 0.55 : y - height * scale * 0.35
+        let x = rimX + (0.5 - anchorX) * boxW * scale * 0.35
+        let y = kind == .top ? rimY - boxH * scale * 0.5 : rimY + boxH * scale * 0.5
+        let tagX = kind == .top ? x : x + boxW * scale * 0.52
+        let tagY = kind == .top ? y - boxH * scale * 0.52 : y - boxH * scale * 0.34
 
         return ZStack {
             ZStack {
                 GarmentImageView(fileName: piece.fileName, showsShadow: t < 0.22)
-                    .frame(width: width, height: height)
+                    .frame(width: boxW, height: boxH)
                     .opacity(piece.isDirty ? opacity * 0.4 : opacity)
 
                 if piece.isDirty {
@@ -204,6 +204,9 @@ struct GearWheelView: View {
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
+
+    /// Top wheel is touched at the bottom of its circle, so horizontal drag must be inverted.
+    private var swipeSign: Double { kind == .top ? -1 : 1 }
 
     private func rimAngle(delta: Double) -> Double {
         kind == .top ? (.pi / 2 + delta) : (-.pi / 2 + delta)
@@ -341,7 +344,7 @@ struct GearWheelView: View {
                 var transaction = Transaction()
                 transaction.disablesAnimations = true
                 withTransaction(transaction) {
-                    dragAngle = Double(value.translation.width / max(radius, 1)) * 1.25
+                    dragAngle = swipeSign * Double(value.translation.width / max(radius, 1)) * 1.25
                 }
 
                 let now = Date()
@@ -349,7 +352,7 @@ struct GearWheelView: View {
                     let dt = now.timeIntervalSince(last.time)
                     if dt > 0.008 {
                         let dx = value.translation.width - last.translation
-                        velocity = Double(dx / max(radius, 1) / dt)
+                        velocity = swipeSign * Double(dx / max(radius, 1) / dt)
                         lastDragSample = (now, value.translation.width)
                     }
                 } else {
@@ -375,7 +378,7 @@ struct GearWheelView: View {
                 }
 
                 let predicted = value.predictedEndTranslation.width
-                let flick = Double((predicted - value.translation.width) / max(radius, 1)) * 2.2
+                let flick = swipeSign * Double((predicted - value.translation.width) / max(radius, 1)) * 2.2
                 if abs(flick) > abs(velocity) {
                     velocity = flick
                 }
