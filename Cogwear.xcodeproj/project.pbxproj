@@ -33,12 +33,10 @@
 		520933BF6C0348C492773495 /* OS-01.png in Resources */ = {isa = PBXBuildFile; fileRef = FFBB37BA567F60FDE4439B87 /* OS-01.png */; };
 		531CFAD4921007972585168D /* DN-01.png in Resources */ = {isa = PBXBuildFile; fileRef = 8B9ED9BC3622493CD4CE3BFD /* DN-01.png */; };
 		54019C1A2BD74FF19F8CCF23 /* ClosetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A682A0543C8589F366D017 /* ClosetView.swift */; };
-		578C0192FF94CACA328D542E /* Hairline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B86BC0C543CD6578E8884CE /* Hairline.swift */; };
 		63456DA6FB3F7E7E76E5AC94 /* CogwearApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09336840568AA2232CB3E26 /* CogwearApp.swift */; };
 		6718560DE4EC8C7566A0AC53 /* SampleGarments in Resources */ = {isa = PBXBuildFile; fileRef = A3735F3854C6253C8CCED8C4 /* SampleGarments */; };
 		69672E2C28EAEA2E6E46B107 /* BackgroundRemover.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0501CA89153298056B7220A /* BackgroundRemover.swift */; };
 		6B0B3D34101BC311506EC0D3 /* GarmentAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37203C4E851C0AA371FD1A1A /* GarmentAnalyzer.swift */; };
-		77165ADDE960BADC6E818758 /* GarmentRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */; };
 		78F526193E8467FF57F6805E /* FeedbackBus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D9543797AEC7DCAB540E27 /* FeedbackBus.swift */; };
 		7A7ADF293FC548C1B9AECBAA /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADD63C0E5E8792E2E08AF5D9 /* RootTabView.swift */; };
 		7E24788B49F6CE32162735CC /* ColourDescriptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 408E791D890FA2395B249F21 /* ColourDescriptionTests.swift */; };
@@ -91,13 +89,11 @@
 		6D646A0C62F7354F9DA55DD5 /* FontRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontRegistration.swift; sourceTree = "<group>"; };
 		74B10B5AD2B391D2522AD697 /* SpinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinView.swift; sourceTree = "<group>"; };
 		7735725ACB60E72DDAF5B046 /* WearEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearEntry.swift; sourceTree = "<group>"; };
-		7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarmentRenderer.swift; sourceTree = "<group>"; };
 		7CBB8039C61F1CDB66464407 /* PieceKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceKind.swift; sourceTree = "<group>"; };
 		8208C4155A7F610BC99B041B /* KN-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "KN-01.png"; sourceTree = "<group>"; };
 		8B9ED9BC3622493CD4CE3BFD /* DN-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "DN-01.png"; sourceTree = "<group>"; };
 		8F60A6286802E25D3BB55317 /* HD-01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "HD-01.png"; sourceTree = "<group>"; };
 		942D5E3504A1DB61BDCB79A7 /* KN-03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "KN-03.png"; sourceTree = "<group>"; };
-		9B86BC0C543CD6578E8884CE /* Hairline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hairline.swift; sourceTree = "<group>"; };
 		9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataSeeder.swift; sourceTree = "<group>"; };
 		A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeDetector.swift; sourceTree = "<group>"; };
 		A3735F3854C6253C8CCED8C4 /* SampleGarments */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SampleGarments; path = Cogwear/Resources/SampleGarments; sourceTree = SOURCE_ROOT; };
@@ -139,7 +135,6 @@
 				CA404BCE38E75BEE33912A14 /* DayKey.swift */,
 				B8D9543797AEC7DCAB540E27 /* FeedbackBus.swift */,
 				37203C4E851C0AA371FD1A1A /* GarmentAnalyzer.swift */,
-				7B0A02F704ACDF0687914378 /* GarmentRenderer.swift */,
 				F5D810C62FA9A2B94BF0CBA2 /* ImageStore.swift */,
 				9C226FABB35C8907C4AB0664 /* SampleDataSeeder.swift */,
 				628DC1B2DE5FBAAE37AB3E29 /* SpinEngine.swift */,
@@ -311,7 +306,6 @@
 			isa = PBXGroup;
 			children = (
 				BE2FACDECC202BB9FEC1916C /* GarmentImageView.swift */,
-				9B86BC0C543CD6578E8884CE /* Hairline.swift */,
 				A8E75BF2DC7E8D566D65FD0F /* InstrumentButtons.swift */,
 				A0AE0D1DEAFC0E536F5D2745 /* ShakeDetector.swift */,
 			);
@@ -452,9 +446,7 @@
 				516DA4D1B8E5EBC049311409 /* FontRegistration.swift in Sources */,
 				6B0B3D34101BC311506EC0D3 /* GarmentAnalyzer.swift in Sources */,
 				FDDD1CE781F9062B5407651F /* GarmentImageView.swift in Sources */,
-				77165ADDE960BADC6E818758 /* GarmentRenderer.swift in Sources */,
 				34FD540033519EEE963559FF /* GearWheelView.swift in Sources */,
-				578C0192FF94CACA328D542E /* Hairline.swift in Sources */,
 				C13835F0B619E057A708F20F /* ImageStore.swift in Sources */,
 				4164754500EADAFDF0785A51 /* InstrumentButtons.swift in Sources */,
 				441FAA08D66CCFABD6FEF1CD /* LogView.swift in Sources */,

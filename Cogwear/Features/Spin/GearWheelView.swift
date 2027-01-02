@@ -3,7 +3,6 @@ import SwiftUI
 struct WheelPiece: Identifiable, Equatable {
     let id: UUID
     let code: String
-    let name: String
     let fileName: String
     let isDirty: Bool
     let spanWidth: Double

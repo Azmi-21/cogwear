@@ -1,6 +1,5 @@
 import CoreText
 import SwiftUI
-import UIKit
 
 enum FontRegistration {
     static func register() {
@@ -23,7 +22,7 @@ enum FontRegistration {
 
 enum CogFont {
     static func display(_ size: CGFloat, relativeTo style: Font.TextStyle = .largeTitle) -> Font {
-        .custom(resolvedDisplayName(), size: size, relativeTo: style)
+        .custom("BigShouldersDisplay", size: size, relativeTo: style)
     }
 
     static func label(_ size: CGFloat, relativeTo style: Font.TextStyle = .caption) -> Font {
@@ -32,13 +31,6 @@ enum CogFont {
 
     static func mono(_ size: CGFloat, relativeTo style: Font.TextStyle = .body) -> Font {
         .custom("IBMPlexMono", size: size, relativeTo: style)
-    }
-
-    private static func resolvedDisplayName() -> String {
-        if UIFont(name: "BigShouldersDisplay", size: 12) != nil {
-            return "BigShouldersDisplay"
-        }
-        return "BigShouldersDisplay"
     }
 }
 

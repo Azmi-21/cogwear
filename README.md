@@ -19,10 +19,10 @@ xcodebuild -scheme Cogwear -destination 'platform=iOS Simulator,name=iPhone 16' 
 
 ## Assumptions
 
-- One wear entry per calendar day in the current timezone. Logging again replaces that day, with Undo.
+- One wear entry per calendar day in the current timezone. Logging again replaces that day.
 - Clean combinations equal clean non-archived tops times clean non-archived bottoms.
 - Codes auto-increment per kind (`TP-01`, `BT-01`, …).
-- First-launch samples are drawn silhouettes, not photos. Remove them in Closet.
+- First-launch samples are bundled garment cut-outs from `Cogwear/Resources/SampleGarments`. Remove them in Closet.
 - Spin is uniform random among clean alternatives. The app never scores outfits.
 - CloudKit sync is reserved in the SwiftData models only. Sync is not built.
 

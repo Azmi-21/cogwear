@@ -10,7 +10,7 @@ struct RootTabView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .bottom) {
-                SpinView(onAdd: { sheet = .closet }, showsChrome: true)
+                SpinView(showsChrome: true)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(.bottom, 46)
 

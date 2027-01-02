@@ -3,12 +3,8 @@ import Foundation
 struct PieceSnapshot: Equatable, Identifiable, Sendable {
     let id: UUID
     let kind: PieceKind
-    let code: String
-    let name: String
     let isDirty: Bool
     let isArchived: Bool
-    let lightness: Double
-    let dominantColorHex: Int
 }
 
 enum SpinSkipReason: Equatable, Sendable {

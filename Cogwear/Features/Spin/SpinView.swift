@@ -2,7 +2,6 @@ import SwiftUI
 import SwiftData
 
 struct SpinView: View {
-    var onAdd: () -> Void = {}
     var showsChrome = true
 
     @Environment(\.modelContext) private var modelContext
@@ -268,12 +267,8 @@ struct SpinView: View {
             PieceSnapshot(
                 id: $0.id,
                 kind: $0.kind,
-                code: $0.code,
-                name: $0.name,
                 isDirty: $0.isDirty,
-                isArchived: $0.isArchived,
-                lightness: $0.lightness,
-                dominantColorHex: $0.dominantColorHex
+                isArchived: $0.isArchived
             )
         }
     }
@@ -295,7 +290,6 @@ struct SpinView: View {
         WheelPiece(
             id: piece.id,
             code: piece.code,
-            name: piece.name,
             fileName: piece.cutOutFileName,
             isDirty: piece.isDirty,
             spanWidth: piece.spanWidth,
@@ -377,9 +371,7 @@ struct SpinView: View {
 
     private func logWear() {
         guard let top = selectedTop, let bottom = selectedBottom else { return }
-        if let undo = try? WearLogService.logToday(top: top, bottom: bottom, context: modelContext) {
-            session.undoWear = undo
-        }
+        _ = try? WearLogService.logToday(top: top, bottom: bottom, context: modelContext)
     }
 
     private func markLaundryDone() {

@@ -5,7 +5,6 @@ enum BackgroundRemover {
     enum RemoverError: Error {
         case noForeground
         case renderFailed
-        case unsupported
     }
 
     static func cutOut(from image: UIImage) async throws -> UIImage {

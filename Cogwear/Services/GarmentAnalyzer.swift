@@ -24,7 +24,7 @@ enum GarmentAnalyzer {
         )
     }
 
-    static func guessKind(_ image: UIImage) -> PieceKind {
+    private static func guessKind(_ image: UIImage) -> PieceKind {
         let ratio = image.size.height / max(image.size.width, 1)
         return ratio > 1.25 ? .bottom : .top
     }

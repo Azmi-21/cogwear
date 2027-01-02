@@ -85,12 +85,8 @@ final class SpinEngineTests: XCTestCase {
         PieceSnapshot(
             id: id,
             kind: kind,
-            code: "X",
-            name: "X",
             isDirty: dirty,
-            isArchived: false,
-            lightness: 0.5,
-            dominantColorHex: 0
+            isArchived: false
         )
     }
 }
