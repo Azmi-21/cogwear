@@ -5,7 +5,6 @@ struct WheelPiece: Identifiable, Equatable {
     let code: String
     let fileName: String
     let isDirty: Bool
-    let spanWidth: Double
     let centerLineX: Double
     let accessibilityLabel: String
 }
