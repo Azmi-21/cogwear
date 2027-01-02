@@ -2,7 +2,6 @@ import SwiftUI
 import SwiftData
 
 struct SpinView: View {
-    var showsChrome = true
     var onOpenCloset: () -> Void = {}
 
     @Environment(\.modelContext) private var modelContext
@@ -32,17 +31,15 @@ struct SpinView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if showsChrome {
-                SpinHeaderBar(
-                    dirtyCount: pieces.filter(\.isDirty).count,
-                    soundsEnabled: Binding(
-                        get: { feedback.soundsEnabled },
-                        set: { feedback.soundsEnabled = $0 }
-                    ),
-                    onAdd: { showAdd = true },
-                    onLaundry: markLaundryDone
-                )
-            }
+            SpinHeaderBar(
+                dirtyCount: pieces.filter(\.isDirty).count,
+                soundsEnabled: Binding(
+                    get: { feedback.soundsEnabled },
+                    set: { feedback.soundsEnabled = $0 }
+                ),
+                onAdd: { showAdd = true },
+                onLaundry: markLaundryDone
+            )
 
             ZStack(alignment: .top) {
                 wheels
@@ -271,7 +268,6 @@ struct SpinView: View {
             code: piece.code,
             fileName: piece.cutOutFileName,
             isDirty: piece.isDirty,
-            spanWidth: piece.spanWidth,
             centerLineX: piece.centerLineX,
             accessibilityLabel: piece.accessibilityLabel
         )

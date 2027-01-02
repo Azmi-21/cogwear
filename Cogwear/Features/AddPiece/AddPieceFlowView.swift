@@ -21,6 +21,7 @@ struct AddPieceFlowView: View {
     @State private var openLibrary = false
     @State private var savedCount = 0
     @State private var cutOutError: String?
+    @State private var processGeneration = 0
 
     var body: some View {
         NavigationStack {
@@ -30,22 +31,21 @@ struct AddPieceFlowView: View {
                     ReviewPieceView(
                         draft: draft,
                         existingCodes: allPieces.map(\.code),
+                        remainingCount: queue.count,
                         onSave: { saved in
                             save(saved)
                             savedCount += 1
-                            self.draft = nil
-                            advanceQueue()
+                            advanceAfterCurrent()
                         },
                         onSkip: {
-                            self.draft = nil
-                            advanceQueue()
+                            advanceAfterCurrent()
                         }
                     )
                 } else {
                     intake
                 }
             }
-            .navigationTitle(draft == nil ? "Add" : "Review")
+            .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -59,6 +59,7 @@ struct AddPieceFlowView: View {
                 matching: .images
             )
             .onChange(of: pickerItems) { _, items in
+                guard !items.isEmpty else { return }
                 Task { await loadPickerItems(items) }
             }
             .fullScreenCover(isPresented: $showCamera) {
@@ -99,6 +100,12 @@ struct AddPieceFlowView: View {
         .interactiveDismissDisabled(isProcessing)
     }
 
+    private var navigationTitle: String {
+        if draft == nil { return "Add" }
+        let left = queue.count
+        return left > 0 ? "Review · \(left) left" : "Review"
+    }
+
     private var intake: some View {
         VStack(spacing: 20) {
             Text("Photograph a garment on a clear background, or pick several from your library.")
@@ -137,12 +144,17 @@ struct AddPieceFlowView: View {
     }
 
     private func finish(didSave: Bool) {
+        processGeneration += 1
         dismiss()
         onFinished(didSave)
     }
 
+    private func advanceAfterCurrent() {
+        draft = nil
+        advanceQueue()
+    }
+
     private func loadPickerItems(_ items: [PhotosPickerItem]) async {
-        isProcessing = false
         var images: [UIImage] = []
         for item in items {
             if let data = try? await item.loadTransferable(type: Data.self),
@@ -151,6 +163,10 @@ struct AddPieceFlowView: View {
             }
         }
         await MainActor.run {
+            guard !images.isEmpty else {
+                pickerItems = []
+                return
+            }
             queue.append(contentsOf: images)
             pickerItems = []
             advanceQueue()
@@ -158,7 +174,7 @@ struct AddPieceFlowView: View {
     }
 
     private func advanceQueue() {
-        guard draft == nil else { return }
+        guard draft == nil, !isProcessing else { return }
         guard !queue.isEmpty else {
             if savedCount > 0 {
                 finish(didSave: true)
@@ -166,14 +182,14 @@ struct AddPieceFlowView: View {
             return
         }
         let next = queue.removeFirst()
-        Task { await process(next) }
+        processGeneration += 1
+        let generation = processGeneration
+        isProcessing = true
+        cutOutError = nil
+        Task { await process(next, generation: generation) }
     }
 
-    private func process(_ image: UIImage) async {
-        await MainActor.run {
-            isProcessing = true
-            cutOutError = nil
-        }
+    private func process(_ image: UIImage, generation: Int) async {
         let original = image.normalizedOrientation()
         var cut = original
         var usedOriginal = false
@@ -182,12 +198,9 @@ struct AddPieceFlowView: View {
         } catch {
             usedOriginal = true
             cut = original
-            await MainActor.run {
-                cutOutError = "Couldn't cut out the background on that photo. You can still save the full image."
-            }
         }
         let analysis = GarmentAnalyzer.analyze(cut)
-        let draft = ReviewDraft(
+        let nextDraft = ReviewDraft(
             original: original,
             cutOut: cut,
             usedOriginal: usedOriginal,
@@ -201,8 +214,12 @@ struct AddPieceFlowView: View {
             lightness: analysis.lightness
         )
         await MainActor.run {
+            guard generation == processGeneration else { return }
+            if usedOriginal {
+                cutOutError = "Couldn't cut out the background on that photo. You can still save the full image."
+            }
             isProcessing = false
-            self.draft = draft
+            draft = nextDraft
         }
     }
 
